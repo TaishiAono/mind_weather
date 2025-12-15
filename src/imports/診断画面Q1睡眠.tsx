@@ -1,4 +1,4 @@
-import svgPaths from "./svg-sbb0isehzx";
+import svgPaths from "./svg-29n0liy8wo";
 
 function Component() {
   return (

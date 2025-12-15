@@ -1,5 +1,16 @@
 import imgGeminiGeneratedImageV2Kaf7V2Kaf7V2Ka12 from "figma:asset/34e31d059422bc92d2735f8ebcfbc1c8169b7b60.png";
-import imgGeminiGeneratedImageIzeb5Iizeb5Iizeb12 from "figma:asset/17d31b9facaed81c7ddf6006b869f9f980d0523e.png";
+import imgIrienaga from "figma:asset/17d31b9facaed81c7ddf6006b869f9f980d0523e.png";
+
+function Component() {
+  return (
+    <button className="absolute contents cursor-pointer left-[80px] top-[678px]" data-name="緊急ボタン">
+      <div className="absolute bg-[#e74f4f] h-[41px] left-[80px] rounded-[16px] top-[678px] w-[234px]" data-name="緊急ボタン" />
+      <div className="absolute flex flex-col font-['Inter:Regular','Noto_Sans_Symbols2:Regular','Noto_Sans_JP:Regular',sans-serif] font-normal h-[23px] justify-center leading-[0] left-[191px] not-italic text-[20px] text-black text-center top-[698.5px] translate-x-[-50%] translate-y-[-50%] w-[216px]">
+        <p className="leading-[normal]">✆緊急ボタン</p>
+      </div>
+    </button>
+  );
+}
 
 function Component1() {
   return (
@@ -11,10 +22,6 @@ function Component1() {
       </div>
       <div className="[grid-area:1_/_1] flex flex-col font-['Inter:Regular','Noto_Sans_JP:Regular',sans-serif] font-normal h-[63px] justify-center leading-[0] ml-[42.5px] mt-[94.5px] not-italic relative text-[12px] text-black text-center translate-x-[-50%] translate-y-[-50%] w-[85px]">
         <p className="leading-[normal]">🛡おこもり回復ミッション</p>
-      </div>
-      <div className="[grid-area:1_/_1] bg-[#d9d9d9] h-[126px] ml-0 mt-0 opacity-60 rounded-[10px] w-[85px]" />
-      <div className="[grid-area:1_/_1] flex flex-col font-['Inter:Medium','Noto_Sans_JP:Medium',sans-serif] font-medium h-[126px] justify-center leading-[0] ml-[42.5px] mt-[63px] not-italic relative text-[20px] text-black text-center translate-x-[-50%] translate-y-[-50%] w-[85px]">
-        <p className="leading-[normal]">完了</p>
       </div>
     </div>
   );
@@ -86,7 +93,7 @@ function Component8() {
   );
 }
 
-function Component() {
+function Component9() {
   return (
     <div className="absolute content-stretch flex gap-[6px] items-center leading-[0] left-[15px] overflow-x-auto overflow-y-clip top-[446px] w-[358px]" data-name="クエストカード集">
       <Component1 />
@@ -100,20 +107,9 @@ function Component() {
   );
 }
 
-function Component9() {
-  return (
-    <button className="absolute contents cursor-pointer left-[80px] top-[678px]" data-name="緊急ボタン">
-      <div className="absolute bg-[#e74f4f] h-[41px] left-[80px] rounded-[16px] top-[678px] w-[234px]" data-name="緊急ボタン" />
-      <div className="absolute flex flex-col font-['Inter:Regular','Noto_Sans_Symbols2:Regular','Noto_Sans_JP:Regular',sans-serif] font-normal h-[23px] justify-center leading-[0] left-[191px] not-italic text-[20px] text-black text-center top-[698.5px] translate-x-[-50%] translate-y-[-50%] w-[216px]">
-        <p className="leading-[normal]">✆緊急ボタン</p>
-      </div>
-    </button>
-  );
-}
-
 export default function Component10() {
   return (
-    <div className="bg-[#00d5e8] relative size-full" data-name="基本操作画面2">
+    <div className="bg-[#00d5e8] relative size-full" data-name="基本操作画面曇り">
       <div className="absolute bg-[#fafbfd] h-[673px] left-0 rounded-[16px] top-[220px] w-[393px]" />
       <div className="absolute bg-[#d9d9d9] h-[102px] left-0 top-[750px] w-[393px]" data-name="メニュー" />
       <div className="absolute bg-[#d9d9d9] h-[32px] left-[251px] rounded-[10px] top-[159px] w-[118px]" data-name="最近の天気からの提案" />
@@ -145,9 +141,9 @@ export default function Component10() {
       </div>
       <Component />
       <Component9 />
-      <div className="absolute left-[40px] size-[85px] top-[150px]" data-name="Gemini_Generated_Image_izeb5iizeb5iizeb (1) 2">
+      <div className="absolute left-[40px] size-[85px] top-[150px]" data-name="シマエナガ(IRIENAGA)">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <img alt="" className="absolute left-[-53.7%] max-w-none size-[203.7%] top-[-53.7%]" src={imgGeminiGeneratedImageIzeb5Iizeb5Iizeb12} />
+          <img alt="" className="absolute left-[-53.7%] max-w-none size-[203.7%] top-[-53.7%]" src={imgIrienaga} />
         </div>
       </div>
     </div>
