@@ -8,6 +8,9 @@ import imgWeatherSunny from "figma:asset/622b65c8132d99f03a2fb710eca413726109f2e
 import imgWeatherCloudy from "figma:asset/1b503f83937e2f9d6e527fed41f1667900a0aa1b.png";
 import imgWeatherRain from "figma:asset/4ca6f07505229ec033ed1edabb75c45d00bca6d0.png";
 import imgWeatherStorm from "figma:asset/0a703dd84aa6efdb088003ef25ae2d0b3b1de2ab.png";
+import imgQuestExercise from "./assets/img_quest_exercise.png";
+import imgQuestMeditation from "./assets/img_quest_meditation.png";
+
 
 // Types
 type Screen =
@@ -46,7 +49,9 @@ interface Quest {
   goal: string;
   reward: string;
   completed: boolean;
+  image: string;
 }
+
 
 // Weather-specific content
 const weatherContent: Record<WeatherState, WeatherContent> = {
@@ -118,6 +123,7 @@ const initialQuests: Quest[] = [
     goal: "体を動かして気分をリフレッシュ",
     reward: "エネルギーアップ",
     completed: false,
+    image: imgQuestExercise,
   },
   {
     id: 2,
@@ -191,7 +197,7 @@ const questions = [
     question: "おはようございます。よく眠れましたか？",
     category: "カラダ",
     yesEmoji: "✔",
-    noEmoji: "😴",
+    noEmoji: "✔",
     yesValue: false,
   },
   {
@@ -199,14 +205,14 @@ const questions = [
     question: "今日、誰かと「声を出して」会話しましたか？",
     category: "ココロ",
     yesEmoji: "✔",
-    noEmoji: "😢",
+    noEmoji: "✔",
     yesValue: false,
   },
   {
     id: "anxiety",
     question: "明日のことや将来のことで「不安」を感じますか？",
     category: "ココロ",
-    yesEmoji: "😱",
+    yesEmoji: "✔",
     noEmoji: "✔",
     yesValue: true,
   },
@@ -215,7 +221,7 @@ const questions = [
     question:
       "今日、イラっとすることや思い通りにいかないことはありましたか？",
     category: "ココロ",
-    yesEmoji: "😠",
+    yesEmoji: "✔",
     noEmoji: "✔",
     yesValue: true,
   },
@@ -224,7 +230,7 @@ const questions = [
     question:
       "今の自分の生活（部屋の様子など）に嫌気がさしていますか？",
     category: "ココロ",
-    yesEmoji: "🤢",
+    yesEmoji: "✔",
     noEmoji: "✔",
     yesValue: true,
   },
@@ -233,7 +239,7 @@ const questions = [
     question:
       "今日、少しでも「楽しかった」「美味しかった」ことはありましたか？",
     category: "ココロ",
-    yesEmoji: "😀",
+    yesEmoji: "✔",
     noEmoji: "✔",
     yesValue: true,
   },
@@ -404,7 +410,21 @@ export default function App() {
     }) ${now.getHours()}:${String(now.getMinutes()).padStart(2, "0")}`;
 
     return (
-      <div className="bg-[#0e2022] relative w-full h-screen overflow-x-hidden overflow-y-hidden">
+    // 🔽 追加：PC用の中央寄せラッパー
+    <div className="bg-[#00d5e8] w-full min-h-screen flex justify-center overflow-hidden">
+      <div
+        className="
+          relative w-[393px]
+          h-screen
+          md:h-[90vh]
+          overflow-hidden
+          md:overflow-y-auto
+          md:overflow-x-hidden
+          rounded-[16px]
+        "
+      >
+
+
         <button
           className="absolute h-[19px] left-[20px] top-[78px] w-[16px] z-10"
           onClick={() => setScreen("home")}
@@ -566,492 +586,493 @@ export default function App() {
           </button>
         )}
       </div>
+    </div>
     );
   }
 
-  // Result Reveal Screen (Step 2)
+
   if (screen === "result_reveal") {
     const content = weatherContent[weatherState];
 
-    return (
-      <div className="bg-[#00d5e8] relative w-full h-screen overflow-x-hidden overflow-y-hidden">
-        <div className="absolute bg-[#fafbfd] h-[863px] left-0 rounded-[16px] top-[25px] w-[393px] pointer-events-none" />
+  return (
+    <div className="bg-[#00d5e8] w-full h-screen flex justify-center overflow-hidden">
+      <div className="relative w-[393px] h-screen overflow-hidden">
+          <div className="absolute bg-[#fafbfd] h-[863px] left-0 rounded-[16px] top-[25px] w-[393px] pointer-events-none" />
 
-        <div className="absolute left-[40px] size-[85px] top-[150px]">
-          <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute left-[40px] size-[85px] top-[150px]">
+            <div className="absolute inset-0 overflow-hidden pointer-events-none">
+              <img
+                alt="Shimaenaga"
+                className="absolute left-[-53.7%] max-w-none size-[203.7%] top-[-53.7%]"
+                src={imgShimaenaga}
+              />
+            </div>
+          </div>
+
+          <div className="absolute h-[69px] left-[109px] overflow-clip top-[142px] w-[242px]">
+            <div className="absolute bg-[#d9d9d9] h-[54px] left-[35px] rounded-[4px] top-[8px] w-[198px]" />
+            <div className="absolute flex flex-col font-sans font-normal h-[38px] justify-center left-[136.5px] text-[32px] text-black text-center top-[36px] translate-x-[-50%] translate-y-[-50%] w-[127px]">
+              <p>{content.status}</p>
+            </div>
+          </div>
+
+          <div className="absolute flex flex-col font-sans font-normal h-[59px] justify-center left-[197px] text-[32px] text-black text-center top-[109.5px] translate-x-[-50%] translate-y-[-50%] w-[324px]">
+            <p>今日の心の天気は...</p>
+          </div>
+
+          <div className="absolute h-[240px] left-[77px] rounded-[16px] top-[250px] w-[240px]">
             <img
-              alt="Shimaenaga"
-              className="absolute left-[-53.7%] max-w-none size-[203.7%] top-[-53.7%]"
-              src={imgShimaenaga}
+              alt="Weather"
+              className="absolute inset-0 max-w-none object-50%-50% object-cover pointer-events-none rounded-[16px] size-full"
+              src={weatherImages[weatherState]}
             />
           </div>
+
+          <p className="absolute font-sans font-normal h-[20px] left-[17px] text-[20px] text-black top-[520px] w-[160px]">
+            イリエさんより
+          </p>
+          <div className="absolute bg-[#d9d9d9] h-[70px] left-[22px] rounded-[4px] top-[555px] w-[345px]" />
+          <p className="absolute font-sans font-normal h-[60px] left-[27px] text-[16px] text-black top-[562px] w-[340px]">
+            {content.encouragement_message}
+          </p>
+
+          <button
+            className="absolute bg-[#0CC3D5] h-[60px] left-[97px] rounded-[20px] top-[700px] w-[200px]"
+            onClick={handleResultNext}
+          >
+            <div className="absolute flex flex-col font-sans font-normal h-[23px] justify-center left-[100px] text-[24px] text-white text-center top-[30px] translate-x-[-50%] translate-y-[-50%] w-[180px]">
+              <p>次へ →</p>
+            </div>
+          </button>
         </div>
-
-        <div className="absolute h-[69px] left-[109px] overflow-clip top-[142px] w-[242px]">
-          <div className="absolute bg-[#d9d9d9] h-[54px] left-[35px] rounded-[4px] top-[8px] w-[198px]" />
-          <div className="absolute flex flex-col font-sans font-normal h-[38px] justify-center left-[136.5px] text-[32px] text-black text-center top-[36px] translate-x-[-50%] translate-y-[-50%] w-[127px]">
-            <p>{content.status}</p>
-          </div>
-        </div>
-
-        <div className="absolute flex flex-col font-sans font-normal h-[59px] justify-center left-[197px] text-[32px] text-black text-center top-[109.5px] translate-x-[-50%] translate-y-[-50%] w-[324px]">
-          <p>今日の心の天気は...</p>
-        </div>
-
-        <div className="absolute h-[240px] left-[77px] rounded-[16px] top-[250px] w-[240px]">
-          <img
-            alt="Weather"
-            className="absolute inset-0 max-w-none object-50%-50% object-cover pointer-events-none rounded-[16px] size-full"
-            src={weatherImages[weatherState]}
-          />
-        </div>
-
-        <p className="absolute font-sans font-normal h-[20px] left-[17px] text-[20px] text-black top-[520px] w-[160px]">
-          イリエさんより
-        </p>
-        <div className="absolute bg-[#d9d9d9] h-[70px] left-[22px] rounded-[4px] top-[555px] w-[345px]" />
-        <p className="absolute font-sans font-normal h-[60px] left-[27px] text-[16px] text-black top-[562px] w-[340px]">
-          {content.encouragement_message}
-        </p>
-
-        <button
-          className="absolute bg-[#0CC3D5] h-[60px] left-[97px] rounded-[20px] top-[700px] w-[200px]"
-          onClick={handleResultNext}
-        >
-          <div className="absolute flex flex-col font-sans font-normal h-[23px] justify-center left-[100px] text-[24px] text-white text-center top-[30px] translate-x-[-50%] translate-y-[-50%] w-[180px]">
-            <p>次へ →</p>
-          </div>
-        </button>
-      </div>
+    </div>
     );
   }
 
-  // Quest Check Screen (Step 3)
   if (screen === "quest_check") {
     const content = weatherContent[weatherState];
 
     return (
-      <div className="bg-[#00d5e8] relative w-full h-screen overflow-x-hidden overflow-y-hidden">
-        <div className="absolute bg-[#fafbfd] h-[863px] left-0 rounded-[16px] top-[25px] w-[393px] pointer-events-none" />
-
-        <div className="absolute left-[40px] size-[85px] top-[80px]">
-          <div className="absolute inset-0 overflow-hidden pointer-events-none">
-            <img
-              alt="Shimaenaga"
-              className="absolute left-[-53.7%] max-w-none size-[203.7%] top-[-53.7%]"
-              src={imgShimaenaga}
-            />
-          </div>
-        </div>
-
-        <div className="absolute flex flex-col font-sans font-normal h-[59px] justify-center left-[197px] text-[28px] text-black text-center top-[60px] translate-x-[-50%] translate-y-[-50%] w-[324px]">
-          <p>今日のミッション</p>
-        </div>
-
-        <p className="absolute font-sans font-normal h-[20px] left-[22px] text-[20px] text-black top-[160px] w-[250px]">
-          📌 メインミッション
-        </p>
-
-        <div className="absolute bg-white h-[200px] left-[22px] rounded-[10px] shadow-lg top-[195px] w-[350px]">
-          <div
-            className="absolute h-[100px] left-0 overflow-hidden rounded-t-[10px] top-0 w-[350px]"
-            style={{ backgroundColor: "#a14949" }}
-          >
-            <img
-              alt="Quest"
-              className="absolute inset-0 max-w-none object-50%-50% object-cover pointer-events-none rounded-t-[10px] size-full"
-              src={imgQuestCamp}
-            />
-          </div>
-          <p className="absolute font-sans font-normal h-[30px] left-[175px] text-[20px] text-center text-white top-[120px] translate-x-[-50%] translate-y-[-50%] w-[340px]">
-            🛡 {content.mission_title}
-          </p>
-          <p className="absolute font-sans font-normal h-[20px] left-[10px] text-[16px] text-black top-[140px] w-[330px]">
-            {content.mission_content}
-          </p>
-          <p className="absolute font-sans font-normal h-[16px] left-[10px] text-[14px] text-gray-600 top-[168px] w-[330px]">
-            報酬: {content.reward}
-          </p>
-        </div>
-
-        <p className="absolute font-sans font-normal h-[20px] left-[22px] text-[18px] text-black top-[425px] w-[350px]">
-          他にもこんなことができるよ
-        </p>
-
-        <div className="absolute flex gap-[10px] items-start left-[22px] overflow-x-auto overflow-y-clip top-[460px] w-[calc(100%-44px)] pb-4 z-10 [&::-webkit-scrollbar]:hidden [scrollbar-width:none]">
-          {quests.map((quest) => (
-            <div
-              key={quest.id}
-              className="flex-none w-[110px] relative"
-            >
-              <div className="bg-[#d9d9d9] h-[126px] rounded-[10px] w-full" />
-              <div
-                className="absolute top-0 left-0 h-[63px] rounded-t-[10px] w-full"
-                style={{ backgroundColor: quest.color }}
+      <div className="bg-[#00d5e8] w-full h-screen flex justify-center overflow-hidden">
+        <div className="relative w-[393px] h-screen overflow-hidden">
+          <div className="absolute bg-[#fafbfd] h-[863px] left-0 rounded-[16px] top-[25px] w-[393px] pointer-events-none" />
+          <div className="absolute left-[40px] size-[85px] top-[80px]">
+            <div className="absolute inset-0 overflow-hidden pointer-events-none">
+              <img
+                alt="Shimaenaga"
+                className="absolute left-[-53.7%] max-w-none size-[203.7%] top-[-53.7%]"
+                src={imgShimaenaga}
               />
-              <div className="absolute top-[63px] flex flex-col justify-center h-[63px] w-full px-1 text-[14px] text-black text-center font-sans">
-                <p>{quest.title}</p>
-              </div>
             </div>
-          ))}
-        </div>
-
-        <button
-          className="absolute bg-[#0CC3D5] h-[60px] left-[72px] rounded-[20px] top-[700px] w-[250px]"
-          onClick={handleStartDay}
-        >
-          <div className="absolute flex flex-col font-sans font-normal h-[23px] justify-center left-[125px] text-[22px] text-white text-center top-[30px] translate-x-[-50%] translate-y-[-50%] w-[230px]">
-            <p>ホームへ移動（今日を始める）</p>
           </div>
-        </button>
+          <div className="absolute flex flex-col font-sans font-normal h-[59px] justify-center left-[197px] text-[28px] text-black text-center top-[60px] translate-x-[-50%] translate-y-[-50%] w-[324px]">
+            <p>今日のミッション</p>
+          </div>
+          <p className="absolute font-sans font-normal h-[20px] left-[22px] text-[20px] text-black top-[160px] w-[250px]">
+            📌 メインミッション
+          </p>
+          <div className="absolute bg-white h-[200px] left-[22px] rounded-[10px] shadow-lg top-[195px] w-[350px]">
+            <div
+              className="absolute h-[100px] left-0 overflow-hidden rounded-t-[10px] top-0 w-[350px]"
+              style={{ backgroundColor: "#a14949" }}
+            >
+              <img
+                alt="Quest"
+                className="absolute inset-0 max-w-none object-50%-50% object-cover pointer-events-none rounded-t-[10px] size-full"
+                src={imgQuestCamp}
+              />
+            </div>
+            <p className="absolute font-sans font-normal h-[30px] left-[175px] text-[20px] text-center text-white top-[120px] translate-x-[-50%] translate-y-[-50%] w-[340px]">
+              🛡 {content.mission_title}
+            </p>
+            <p className="absolute font-sans font-normal h-[20px] left-[10px] text-[16px] text-black top-[140px] w-[330px]">
+              {content.mission_content}
+            </p>
+            <p className="absolute font-sans font-normal h-[16px] left-[10px] text-[14px] text-gray-600 top-[168px] w-[330px]">
+              報酬: {content.reward}
+            </p>
+          </div>
+
+          <p className="absolute font-sans font-normal h-[20px] left-[22px] text-[18px] text-black top-[425px] w-[350px]">
+            他にもこんなことができるよ
+          </p>
+
+          <div className="absolute flex gap-[10px] items-start left-[22px] overflow-x-auto overflow-y-clip top-[460px] w-[calc(100%-44px)] pb-4 z-10 [&::-webkit-scrollbar]:hidden [scrollbar-width:none]">
+            {quests.map((quest) => (
+              <div
+                key={quest.id}
+                className="flex-none w-[110px] relative"
+              >
+                <div className="bg-[#d9d9d9] h-[126px] rounded-[10px] w-full" />
+                <div
+                  className="absolute top-0 left-0 h-[63px] rounded-t-[10px] w-full"
+                  style={{ backgroundColor: quest.color }}
+                />
+                <div className="absolute top-[63px] flex flex-col justify-center h-[63px] w-full px-1 text-[14px] text-black text-center font-sans">
+                  <p>{quest.title}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <button
+            className="absolute bg-[#0CC3D5] h-[60px] left-[72px] rounded-[20px] top-[700px] w-[250px]"
+            onClick={handleStartDay}
+          >
+            <div className="absolute flex flex-col font-sans font-normal h-[23px] justify-center left-[125px] text-[22px] text-white text-center top-[30px] translate-x-[-50%] translate-y-[-50%] w-[230px]">
+              <p>ホームへ移動（今日を始める）</p>
+            </div>
+          </button> 
+        </div>
       </div>
     );
   }
 
-  // Home Screen (Step 4)
-  const content = weatherContent[weatherState];
-  const mainMissionCompleted = false; // Add this state to track the completion of the main mission
-
-  return (
-    <div className="bg-[#00d5e8] relative w-full h-screen overflow-x-hidden overflow-y-hidden">
-      <div className="absolute left-[40px] size-[85px] top-[150px]">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <img
-            alt="Shimaenaga"
-            className="absolute left-[-53.7%] max-w-none size-[203.7%] top-[-53.7%]"
-            src={imgShimaenaga}
-          />
-        </div>
-      </div>
-
-      {/* Button label "診断画面へ" */}
-      <button
-        className="absolute bg-[#d9d9d9] h-[32px] left-[251px] rounded-[10px] top-[159px] w-[118px] flex items-center justify-center"
-        onClick={() => {
-          setCurrentQuestion(0);
-          setAnswers({
-            sleep: null,
-            talk: null,
-            anxiety: null,
-            irritation: null,
-            disgust: null,
-            joy: null,
-          });
-          setScreen("diagnosis");
-        }}
-      >
-        <p className="font-sans font-normal text-[14px] text-black">
-          診断画面へ
-        </p>
-      </button>
-
-      {/* Speech bubble from Shimaenaga */}
-      <div className="absolute left-[50px] top-[70px] w-[180px]">
-        {/* Main bubble */}
-        <div className="relative bg-white rounded-[16px] px-4 py-3 shadow-md">
-          <p className="font-sans font-normal text-[13px] text-black">
-            {shimaenagaMessages[messageIndex]}
-          </p>
-          {/* Bubble pointer (triangle) pointing down-left to Shimaenaga */}
-          <div className="absolute left-[32px] bottom-[-10px] w-0 h-0 border-l-[10px] border-l-transparent border-t-[15px] border-t-white border-r-[10px] border-r-transparent" />
-        </div>
-      </div>
-
-      <div className="absolute left-0 top-[220px] w-[393px] h-[673px] rounded-[16px] bg-[#fafbfd]">
-        {/* Weather image */}
-        <div className="absolute h-[180px] left-[17px] rounded-[16px] top-[17px] w-[360px]">
-          <img
-            alt="Weather"
-            className="absolute inset-0 max-w-none object-50%-50% object-cover pointer-events-none rounded-[16px] size-full"
-            src={weatherImages[weatherState]}
-          />
-        </div>
-
-        {/* Quest cards section */}
-        <div
-          className="absolute left-[15px] top-[226px] w-[364px] overflow-x-auto overflow-y-hidden pointer-events-auto [&::-webkit-scrollbar]:hidden [scrollbar-width:none] overscroll-x-contain"
-          onPointerDown={(e) => {
-            const target = e.currentTarget;
-            setIsDragging(false);
-            setStartX(e.pageX - target.offsetLeft);
-            setScrollLeft(target.scrollLeft);
-          }}
-          onPointerMove={(e) => {
-            const target = e.currentTarget;
-            if (e.buttons === 0) return;
-            e.preventDefault();
-            e.stopPropagation();
-            setIsDragging(true);
-            const x = e.pageX - target.offsetLeft;
-            const walk = (x - startX) * 1.5;
-            
-            // Prevent scroll beyond boundaries
-            const maxScroll = target.scrollWidth - target.clientWidth;
-            
-            // Stop scrolling if at the edge
-            if (
-              (target.scrollLeft === 0 && walk > 0) ||
-              (target.scrollLeft === maxScroll && walk < 0)
-            ) {
-              return;
-            }
-            
-            const newScrollLeft = scrollLeft - walk;
-            target.scrollLeft = Math.max(0, Math.min(newScrollLeft, maxScroll));
-          }}
-          onPointerUp={() => {
-            setTimeout(() => setIsDragging(false), 100);
-          }}
-          style={{ touchAction: 'pan-x' }}
-        >
-          <div className="flex w-max gap-2">
-            {/* Main mission card */}
-            <div
-              className="shrink-0 w-[85px] grid-cols-[max-content] grid-rows-[max-content] inline-grid place-items-start relative cursor-pointer"
-              onClick={(e) => {
-                if (!isDragging) {
-                  setSelectedQuest({
-                    id: 0,
-                    title: `🛡 ${content.mission_title}`,
-                    description: content.mission_content,
-                    color: "#a14949",
-                    goal: content.mission_tag,
-                    reward: content.reward,
-                    completed: mainMissionCompleted,
-                  });
-                }
-              }}
-            >
-              <div className="[grid-area:1_/_1] bg-[#d9d9d9] h-[126px] ml-0 mt-0 rounded-[10px] w-[85px]" />
-              <div className="[grid-area:1_/_1] bg-[#a14949] h-[63px] ml-0 mt-0 rounded-[10px] w-[85px]" />
-              <div className="[grid-area:1_/_1] h-[63px] ml-0 mt-0 overflow-hidden rounded-t-[10px] relative w-[85px]">
-                <img
-                  alt="Main Quest"
-                  className="absolute inset-0 max-w-none object-50%-50% object-cover pointer-events-none size-full"
-                  src={imgQuestCamp}
-                />
-              </div>
-              <div className="[grid-area:1_/_1] absolute flex flex-col font-sans font-normal h-[63px] justify-center left-[42.5px] text-[12px] text-black text-center top-[94.5px] translate-x-[-50%] translate-y-[-50%] w-[85px]">
-                <p>🛡{content.mission_title}</p>
-              </div>
-              {mainMissionCompleted && (
-                <>
-                  <div className="[grid-area:1_/_1] bg-[#d9d9d9] h-[126px] ml-0 mt-0 opacity-60 rounded-[10px] w-[85px]" />
-                  <div className="[grid-area:1_/_1] absolute flex flex-col font-sans font-medium h-[126px] justify-center left-[42.5px] text-[20px] text-black text-center top-[63px] translate-x-[-50%] translate-y-[-50%] w-[85px]">
-                    <p>完了</p>
-                  </div>
-                </>
-              )}
-            </div>
-
-            {/* Optional quest cards */}
-            {quests.map((quest) => (
-              <div
-                key={quest.id}
-                className="shrink-0 w-[85px] grid-cols-[max-content] grid-rows-[max-content] inline-grid place-items-start relative cursor-pointer"
-                onClick={(e) => {
-                  if (!isDragging) {
-                    setSelectedQuest(quest);
-                  }
-                }}
-              >
-                <div className="[grid-area:1_/_1] bg-[#d9d9d9] h-[126px] ml-0 mt-0 rounded-[10px] w-[85px]" />
-                <div
-                  className="[grid-area:1_/_1] h-[63px] ml-0 mt-0 rounded-[10px] w-[85px]"
-                  style={{ backgroundColor: quest.color }}
-                />
-                <div className="[grid-area:1_/_1] absolute flex flex-col font-sans font-normal h-[63px] justify-center left-[42.5px] text-[12px] text-black text-center top-[94.5px] translate-x-[-50%] translate-y-[-50%] w-[85px]">
-                  <p>{quest.title}</p>
-                </div>
-                {quest.completed && (
-                  <>
-                    <div className="[grid-area:1_/_1] bg-[#d9d9d9] h-[126px] ml-0 mt-0 opacity-60 rounded-[10px] w-[85px]" />
-                    <div className="[grid-area:1_/_1] absolute flex flex-col font-sans font-medium h-[126px] justify-center left-[42.5px] text-[20px] text-black text-center top-[63px] translate-x-[-50%] translate-y-[-50%] w-[85px]">
-                      <p>完了</p>
-                    </div>
-                  </>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Emergency button */}
-        <button className="absolute bg-[#e74f4f] h-[41px] left-[80px] rounded-[16px] top-[458px] w-[234px]">
-          <div className="absolute flex flex-col font-sans font-normal h-[23px] justify-center left-[117px] text-[20px] text-white text-center top-[20.5px] translate-x-[-50%] translate-y-[-50%] w-[216px]">
-            <p>✆ 緊急ボタン</p>
-          </div>
-        </button>
-
-        {/* Navigation bar background */}
-        <div className="absolute bg-[#d9d9d9] h-[102px] left-0 top-[530px] w-[393px]" />
-        <div className="absolute left-[23px] size-[45px] top-[530px]">
-          <svg
-            className="block size-full"
-            fill="none"
-            viewBox="0 0 45 45"
-          >
-            <circle cx="22.5" cy="22.5" fill="white" r="22.5" />
-          </svg>
-        </div>
-        <div className="absolute left-[90px] size-[45px] top-[530px]">
-          <svg
-            className="block size-full"
-            fill="none"
-            viewBox="0 0 45 45"
-          >
-            <circle cx="22.5" cy="22.5" fill="white" r="22.5" />
-          </svg>
-        </div>
-        <div className="absolute left-[157px] size-[80px] top-[518px]">
-          <svg
-            className="block size-full"
-            fill="none"
-            viewBox="0 0 80 80"
-          >
-            <circle cx="40" cy="40" fill="white" r="40" />
-          </svg>
-        </div>
-        <div className="absolute left-[259px] size-[45px] top-[530px]">
-          <svg
-            className="block size-full"
-            fill="none"
-            viewBox="0 0 45 45"
-          >
-            <circle cx="22.5" cy="22.5" fill="white" r="22.5" />
-          </svg>
-        </div>
-        <div className="absolute left-[326px] size-[45px] top-[530px]">
-          <svg
-            className="block size-full"
-            fill="none"
-            viewBox="0 0 45 45"
-          >
-            <circle cx="22.5" cy="22.5" fill="white" r="22.5" />
-          </svg>
-        </div>
-
-        {/* Menu icons */}
-        <button 
-          className="absolute left-[33px] top-[540px] w-[25px] h-[25px] flex items-center justify-center hover:opacity-70 transition-opacity z-10"
-          onClick={() => {
-            setCurrentQuestion(0);
-            setAnswers({
-              sleep: null,
-              talk: null,
-              anxiety: null,
-              irritation: null,
-              disgust: null,
-              joy: null,
-            });
-            setScreen("diagnosis");
-          }}
-        >
-          <Calendar className="w-5 h-5 text-gray-700" />
-        </button>
-        <button className="absolute left-[100px] top-[540px] w-[25px] h-[25px] flex items-center justify-center hover:opacity-70 transition-opacity z-10">
-          <Settings className="w-5 h-5 text-gray-700" />
-        </button>
-        <button 
-          className="absolute left-[177px] top-[538px] w-[40px] h-[40px] flex items-center justify-center hover:opacity-70 transition-opacity z-10"
-          onClick={() => setScreen("home")}
-        >
-          <Home className="w-8 h-8 text-gray-700" />
-        </button>
-        <button className="absolute left-[269px] top-[540px] w-[25px] h-[25px] flex items-center justify-center hover:opacity-70 transition-opacity z-10">
-          <User className="w-5 h-5 text-gray-700" />
-        </button>
-        <button className="absolute left-[336px] top-[540px] w-[25px] h-[25px] flex items-center justify-center hover:opacity-70 transition-opacity z-10">
-          <User className="w-5 h-5 text-gray-700" />
-        </button>
-      </div>
-
-      {selectedQuest && (
-        <div className="absolute inset-0 z-20">
-          <div
-            className="absolute bg-[#d9d9d9] opacity-70 inset-0"
-            onClick={() => setSelectedQuest(null)}
-          />
-
-          <div className="absolute left-[42px] top-[159px] w-[310px] h-[460px]">
-            <div className="absolute bg-white h-[460px] rounded-[10px] w-[310px]" />
-            <div
-              className="absolute h-[230px] overflow-hidden rounded-t-[10px] w-[310px]"
-              style={{ backgroundColor: selectedQuest.color }}
-            >
+    const content = weatherContent[weatherState];
+    const [mainMissionCompleted, setMainMissionCompleted] = useState(false);
+    
+    return (
+      <div className="bg-[#00d5e8] w-full h-screen flex justify-center overflow-hidden">
+        <div className="relative w-[393px] h-screen overflow-hidden">
+          <div className="absolute left-[40px] size-[85px] top-[150px]">
+            <div className="absolute inset-0 overflow-hidden pointer-events-none">
               <img
-                alt="Quest"
-                className="absolute inset-0 max-w-none object-50%-50% object-cover pointer-events-none size-full"
-                src={imgQuestCamp}
+                alt="Shimaenaga"
+                className="absolute left-[-53.7%] max-w-none size-[203.7%] top-[-53.7%]"
+                src={imgShimaenaga}
               />
             </div>
-            <div className="absolute flex flex-col font-sans font-normal h-[51px] justify-center left-[155px] text-[24px] text-center text-black top-[255px] translate-x-[-50%] translate-y-[-50%] w-[310px]">
-              <p>{selectedQuest.title}</p>
+          </div>
+
+          {/* Button label "診断画面へ" */}
+          <button
+            className="absolute bg-[#d9d9d9] h-[32px] left-[251px] rounded-[10px] top-[159px] w-[118px] flex items-center justify-center"
+            onClick={() => {
+              setCurrentQuestion(0);
+              setAnswers({
+                sleep: null,
+                talk: null,
+                anxiety: null,
+                irritation: null,
+                disgust: null,
+                joy: null,
+              });
+              setScreen("diagnosis");
+            }}
+          >
+            <p className="font-sans font-normal text-[14px] text-black">
+              診断画面へ
+            </p>
+          </button>
+
+          {/* Speech bubble from Shimaenaga */}
+          <div className="absolute left-[50px] top-[70px] w-[180px]">
+            {/* Main bubble */}
+            <div className="relative bg-white rounded-[16px] px-4 py-3 shadow-md">
+              <p className="font-sans font-normal text-[13px] text-black">
+                {shimaenagaMessages[messageIndex]}
+              </p>
+              {/* Bubble pointer (triangle) pointing down-left to Shimaenaga */}
+              <div className="absolute left-[32px] bottom-[-10px] w-0 h-0 border-l-[10px] border-l-transparent border-t-[15px] border-t-white border-r-[10px] border-r-transparent" />
+            </div>
+          </div>
+
+          <div className="absolute left-0 top-[220px] w-[393px] h-[673px] rounded-[16px] bg-[#fafbfd]">
+            {/* Weather image */}
+            <div className="absolute h-[180px] left-[17px] rounded-[16px] top-[17px] w-[360px]">
+              <img
+                alt="Weather"
+                className="absolute inset-0 max-w-none object-50%-50% object-cover pointer-events-none rounded-[16px] size-full"
+                src={weatherImages[weatherState]}
+              />
             </div>
 
-            <button
-              className="absolute h-[28px] left-[280px] top-[13px] w-[23px] z-10"
-              onClick={() => setSelectedQuest(null)}
+            {/* Quest cards section */}
+            <div
+              className="absolute left-[15px] top-[226px] w-[364px] overflow-x-auto overflow-y-hidden pointer-events-auto [&::-webkit-scrollbar]:hidden [scrollbar-width:none] overscroll-x-contain"
+              onPointerDown={(e) => {
+                const target = e.currentTarget;
+                setIsDragging(false);
+                setStartX(e.pageX - target.offsetLeft);
+                setScrollLeft(target.scrollLeft);
+              }}
+              onPointerMove={(e) => {
+                const target = e.currentTarget;
+                if (e.buttons === 0) return;
+                e.preventDefault();
+                e.stopPropagation();
+                setIsDragging(true);
+                const x = e.pageX - target.offsetLeft;
+                const walk = (x - startX) * 1.5;
+                
+                // Prevent scroll beyond boundaries
+                const maxScroll = target.scrollWidth - target.clientWidth;
+                
+                // Stop scrolling if at the edge
+                if (
+                  (target.scrollLeft === 0 && walk > 0) ||
+                  (target.scrollLeft === maxScroll && walk < 0)
+                ) {
+                  return;
+                }
+                
+                const newScrollLeft = scrollLeft - walk;
+                target.scrollLeft = Math.max(0, Math.min(newScrollLeft, maxScroll));
+              }}
+              onPointerUp={() => {
+                setTimeout(() => setIsDragging(false), 100);
+              }}
+              style={{ touchAction: 'pan-x' }}
             >
+              <div className="flex w-max gap-2">
+                {/* Main mission card */}
+                <div
+                  className="shrink-0 w-[85px] grid-cols-[max-content] grid-rows-[max-content] inline-grid place-items-start relative cursor-pointer"
+                  onClick={(e) => {
+                    if (!isDragging) {
+                      setSelectedQuest({
+                        id: 0,
+                        title: `🛡 ${content.mission_title}`,
+                        description: content.mission_content,
+                        color: "#a14949",
+                        goal: content.mission_tag,
+                        reward: content.reward,
+                        completed: mainMissionCompleted,
+                      });
+                    }
+                  }}
+                >
+                  <div className="[grid-area:1_/_1] bg-[#d9d9d9] h-[126px] ml-0 mt-0 rounded-[10px] w-[85px]" />
+                  <div className="[grid-area:1_/_1] bg-[#a14949] h-[63px] ml-0 mt-0 rounded-[10px] w-[85px]" />
+                  <div className="[grid-area:1_/_1] h-[63px] ml-0 mt-0 overflow-hidden rounded-t-[10px] relative w-[85px]">
+                    <img
+                      alt="Main Quest"
+                      className="absolute inset-0 max-w-none object-50%-50% object-cover pointer-events-none size-full"
+                      src={imgQuestCamp}
+                    />
+                  </div>
+                  <div className="[grid-area:1_/_1] absolute flex flex-col font-sans font-normal h-[63px] justify-center left-[42.5px] text-[12px] text-black text-center top-[94.5px] translate-x-[-50%] translate-y-[-50%] w-[85px]">
+                    <p>🛡{content.mission_title}</p>
+                  </div>
+                  {mainMissionCompleted && (
+                    <>
+                      <div className="[grid-area:1_/_1] bg-[#d9d9d9] h-[126px] ml-0 mt-0 opacity-60 rounded-[10px] w-[85px]" />
+                      <div className="[grid-area:1_/_1] absolute flex flex-col font-sans font-medium h-[126px] justify-center left-[42.5px] text-[20px] text-black text-center top-[63px] translate-x-[-50%] translate-y-[-50%] w-[85px]">
+                        <p>完了</p>
+                      </div>
+                    </>
+                  )}
+                </div>
+
+                {/* Optional quest cards */}
+                {quests.map((quest) => (
+                  <div
+                    key={quest.id}
+                    className="shrink-0 w-[85px] grid-cols-[max-content] grid-rows-[max-content] inline-grid place-items-start relative cursor-pointer"
+                    onClick={(e) => {
+                      if (!isDragging) {
+                        setSelectedQuest(quest);
+                      }
+                    }}
+                  >
+                    <div className="[grid-area:1_/_1] bg-[#d9d9d9] h-[126px] ml-0 mt-0 rounded-[10px] w-[85px]" />
+                    <div
+                      className="[grid-area:1_/_1] h-[63px] ml-0 mt-0 rounded-[10px] w-[85px]"
+                      style={{ backgroundColor: quest.color }}
+                    />
+                    <div className="[grid-area:1_/_1] absolute flex flex-col font-sans font-normal h-[63px] justify-center left-[42.5px] text-[12px] text-black text-center top-[94.5px] translate-x-[-50%] translate-y-[-50%] w-[85px]">
+                      <p>{quest.title}</p>
+                    </div>
+                    {quest.completed && (
+                      <>
+                        <div className="[grid-area:1_/_1] bg-[#d9d9d9] h-[126px] ml-0 mt-0 opacity-60 rounded-[10px] w-[85px]" />
+                        <div className="[grid-area:1_/_1] absolute flex flex-col font-sans font-medium h-[126px] justify-center left-[42.5px] text-[20px] text-black text-center top-[63px] translate-x-[-50%] translate-y-[-50%] w-[85px]">
+                          <p>完了</p>
+                        </div>
+                      </>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Emergency button */}
+            <button className="absolute bg-[#e74f4f] h-[41px] left-[80px] rounded-[16px] top-[458px] w-[234px]">
+              <div className="absolute flex flex-col font-sans font-normal h-[23px] justify-center left-[117px] text-[20px] text-white text-center top-[20.5px] translate-x-[-50%] translate-y-[-50%] w-[216px]">
+                <p>✆ 緊急ボタン</p>
+              </div>
+            </button>
+
+            {/* Navigation bar background */}
+            <div className="absolute bg-[#d9d9d9] h-[102px] left-0 top-[530px] w-[393px]" />
+            <div className="absolute left-[23px] size-[45px] top-[530px]">
               <svg
                 className="block size-full"
                 fill="none"
-                viewBox="0 0 23 28"
+                viewBox="0 0 45 45"
               >
-                <rect
-                  fill="#D9D9D9"
-                  height="22"
-                  rx="4"
-                  width="23"
-                  y="1"
-                />
-                <rect
-                  fill="black"
-                  height="23"
-                  rx="1.5"
-                  transform="rotate(-45 2 5.12134)"
-                  width="3"
-                  x="2"
-                  y="5.12134"
-                />
-                <rect
-                  fill="black"
-                  height="23"
-                  rx="1.5"
-                  transform="rotate(45 18.2634 3)"
-                  width="3"
-                  x="18.2634"
-                  y="3"
-                />
+                <circle cx="22.5" cy="22.5" fill="white" r="22.5" />
               </svg>
-            </button>
-
-            <div className="absolute flex flex-col font-sans font-normal justify-center left-[155px] text-[16px] text-black text-center top-[345px] translate-x-[-50%] translate-y-[-50%] w-[285px]">
-              <p className="mb-2">{selectedQuest.description}</p>
-              <p className="mb-0">&nbsp;</p>
-              <p className="mb-0">目的</p>
-              <p className="mb-2">{selectedQuest.goal}</p>
-              <p className="mb-0">報酬</p>
-              <p>{selectedQuest.reward}</p>
             </div>
-          </div>
+            <div className="absolute left-[90px] size-[45px] top-[530px]">
+              <svg
+                className="block size-full"
+                fill="none"
+                viewBox="0 0 45 45"
+              >
+                <circle cx="22.5" cy="22.5" fill="white" r="22.5" />
+              </svg>
+            </div>
+            <div className="absolute left-[157px] size-[80px] top-[518px]">
+              <svg
+                className="block size-full"
+                fill="none"
+                viewBox="0 0 80 80"
+              >
+                <circle cx="40" cy="40" fill="white" r="40" />
+              </svg>
+            </div>
+            <div className="absolute left-[259px] size-[45px] top-[530px]">
+              <svg
+                className="block size-full"
+                fill="none"
+                viewBox="0 0 45 45"
+              >
+                <circle cx="22.5" cy="22.5" fill="white" r="22.5" />
+              </svg>
+            </div>
+            <div className="absolute left-[326px] size-[45px] top-[530px]">
+              <svg
+                className="block size-full"
+                fill="none"
+                viewBox="0 0 45 45"
+              >
+                <circle cx="22.5" cy="22.5" fill="white" r="22.5" />
+              </svg>
+            </div>
 
-          <div className="absolute left-[124px] top-[649px]">
-            <button
-              className="bg-white h-[50px] rounded-[16px] w-[146px] flex items-center justify-center"
-              onClick={
-                selectedQuest.completed
-                  ? handleCancelQuest
-                  : handleCompleteQuest
-              }
+            {/* Menu icons */}
+            <button 
+              className="absolute left-[33px] top-[540px] w-[25px] h-[25px] flex items-center justify-center hover:opacity-70 transition-opacity z-10"
+              onClick={() => {
+                setCurrentQuestion(0);
+                setAnswers({
+                  sleep: null,
+                  talk: null,
+                  anxiety: null,
+                  irritation: null,
+                  disgust: null,
+                  joy: null,
+                });
+                setScreen("diagnosis");
+              }}
             >
-              <p className="font-sans font-normal text-[32px] text-black text-center">
-                {selectedQuest.completed ? "取り消し" : "完了"}
-              </p>
+              <Calendar className="w-5 h-5 text-gray-700" />
+            </button>
+            <button className="absolute left-[100px] top-[540px] w-[25px] h-[25px] flex items-center justify-center hover:opacity-70 transition-opacity z-10">
+              <Settings className="w-5 h-5 text-gray-700" />
+            </button>
+            <button 
+              className="absolute left-[177px] top-[538px] w-[40px] h-[40px] flex items-center justify-center hover:opacity-70 transition-opacity z-10"
+              onClick={() => setScreen("home")}
+            >
+              <Home className="w-8 h-8 text-gray-700" />
+            </button>
+            <button className="absolute left-[269px] top-[540px] w-[25px] h-[25px] flex items-center justify-center hover:opacity-70 transition-opacity z-10">
+              <User className="w-5 h-5 text-gray-700" />
+            </button>
+            <button className="absolute left-[336px] top-[540px] w-[25px] h-[25px] flex items-center justify-center hover:opacity-70 transition-opacity z-10">
+              <User className="w-5 h-5 text-gray-700" />
             </button>
           </div>
+
+          {selectedQuest && (
+            <div className="absolute inset-0 z-20">
+              <div
+                className="absolute bg-[#d9d9d9] opacity-70 inset-0"
+                onClick={() => setSelectedQuest(null)}
+              />
+
+              <div className="absolute left-[42px] top-[159px] w-[310px] h-[460px]">
+                <div className="absolute bg-white h-[460px] rounded-[10px] w-[310px]" />
+                <div
+                  className="absolute h-[230px] overflow-hidden rounded-t-[10px] w-[310px]"
+                  style={{ backgroundColor: selectedQuest.color }}
+                >
+                  <img
+                    alt="Quest"
+                    className="absolute inset-0 max-w-none object-50%-50% object-cover pointer-events-none size-full"
+                    src={imgQuestCamp}
+                  />
+                </div>
+                <div className="absolute flex flex-col font-sans font-normal h-[51px] justify-center left-[155px] text-[24px] text-center text-black top-[255px] translate-x-[-50%] translate-y-[-50%] w-[310px]">
+                  <p>{selectedQuest.title}</p>
+                </div>
+
+                <button
+                  className="absolute h-[28px] left-[280px] top-[13px] w-[23px] z-10"
+                  onClick={() => setSelectedQuest(null)}
+                >
+                  <svg
+                    className="block size-full"
+                    fill="none"
+                    viewBox="0 0 23 28"
+                  >
+                    <rect
+                      fill="#D9D9D9"
+                      height="22"
+                      rx="4"
+                      width="23"
+                      y="1"
+                    />
+                    <rect
+                      fill="black"
+                      height="23"
+                      rx="1.5"
+                      transform="rotate(-45 2 5.12134)"
+                      width="3"
+                      x="2"
+                      y="5.12134"
+                    />
+                    <rect
+                      fill="black"
+                      height="23"
+                      rx="1.5"
+                      transform="rotate(45 18.2634 3)"
+                      width="3"
+                      x="18.2634"
+                      y="3"
+                    />
+                  </svg>
+                </button>
+
+                <div className="absolute flex flex-col font-sans font-normal justify-center left-[155px] text-[16px] text-black text-center top-[345px] translate-x-[-50%] translate-y-[-50%] w-[285px]">
+                  <p className="mb-2">{selectedQuest.description}</p>
+                  <p className="mb-0">&nbsp;</p>
+                  <p className="mb-0">目的</p>
+                  <p className="mb-2">{selectedQuest.goal}</p>
+                  <p className="mb-0">報酬</p>
+                  <p>{selectedQuest.reward}</p>
+                </div>
+              </div>
+
+              <div className="absolute left-[124px] top-[649px]">
+                <button
+                  className="bg-white h-[50px] rounded-[16px] w-[146px] flex items-center justify-center"
+                  onClick={
+                    selectedQuest.completed
+                      ? handleCancelQuest
+                      : handleCompleteQuest
+                  }
+                >
+                  <p className="font-sans font-normal text-[32px] text-black text-center">
+                    {selectedQuest.completed ? "取り消し" : "完了"}
+                  </p>
+                </button>
+              </div>
+            </div>
+          )}
         </div>
-      )}
-    </div>
+      </div>
   );
 }
