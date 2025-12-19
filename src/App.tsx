@@ -465,7 +465,10 @@ export default function App() {
 
     return (
     // 🔽 追加：PC用の中央寄せラッパー
-    <div className="diagnosis-screen w-full h-screen flex items-start justify-center overflow-hidden">
+    <div 
+      className="diagnosis-screen w-full flex items-start justify-center overflow-hidden"
+      style={{ height: window.innerWidth >= 768 ? '100vh' : '2000px' }}
+    >
       <div
         className="
           relative w-[393px]
@@ -716,7 +719,10 @@ export default function App() {
     const content = weatherContent[weatherState];
 
     return (
-      <div className="bg-[#00d5e8] w-full h-screen flex items-start justify-center overflow-hidden">
+      <div 
+        className="bg-[#00d5e8] w-full flex items-start justify-center overflow-hidden"
+        style={{ height: window.innerWidth >= 768 ? '100vh' : '2000px' }}
+      >
         <div className="relative w-[393px] overflow-hidden rounded-[16px]" style={{ 
           height: window.innerWidth >= 768 ? '852px' : '2000px',
           transform: window.innerWidth >= 768 ? 'scale(0.6)' : 'scale(1)', 
@@ -857,7 +863,10 @@ export default function App() {
     const content = weatherContent[weatherState];
     
     return (
-      <div className="bg-[#00d5e8] w-full h-screen flex items-start justify-center overflow-hidden">
+      <div 
+        className="bg-[#00d5e8] w-full flex items-start justify-center overflow-hidden"
+        style={{ height: window.innerWidth >= 768 ? '100vh' : '2000px' }}
+      >
         <div className="relative w-[393px] overflow-hidden rounded-[16px]" style={{ 
           height: window.innerWidth >= 768 ? '852px' : '2000px',
           transform: window.innerWidth >= 768 ? 'scale(0.6)' : 'scale(1)', 
