@@ -1357,6 +1357,74 @@ export default function App() {
             </div>
           )}
         </div>
+
+        {/* Mobile Menu Bar - Outside the container */}
+        {window.innerWidth < 768 && (
+          <div className="fixed bottom-0 left-0 right-0 bg-[#d9d9d9] h-[102px] flex items-center justify-center z-50">
+            <div className="relative w-[393px] h-full">
+              {/* Menu background circles */}
+              <div className="absolute left-[23px] size-[45px] top-[28px]">
+                <svg className="block size-full" fill="none" viewBox="0 0 45 45">
+                  <circle cx="22.5" cy="22.5" fill="white" r="22.5" />
+                </svg>
+              </div>
+              <div className="absolute left-[90px] size-[45px] top-[28px]">
+                <svg className="block size-full" fill="none" viewBox="0 0 45 45">
+                  <circle cx="22.5" cy="22.5" fill="white" r="22.5" />
+                </svg>
+              </div>
+              <div className="absolute left-[157px] size-[80px] top-[16px]">
+                <svg className="block size-full" fill="none" viewBox="0 0 80 80">
+                  <circle cx="40" cy="40" fill="white" r="40" />
+                </svg>
+              </div>
+              <div className="absolute left-[259px] size-[45px] top-[28px]">
+                <svg className="block size-full" fill="none" viewBox="0 0 45 45">
+                  <circle cx="22.5" cy="22.5" fill="white" r="22.5" />
+                </svg>
+              </div>
+              <div className="absolute left-[326px] size-[45px] top-[28px]">
+                <svg className="block size-full" fill="none" viewBox="0 0 45 45">
+                  <circle cx="22.5" cy="22.5" fill="white" r="22.5" />
+                </svg>
+              </div>
+
+              {/* Menu icons */}
+              <button 
+                className="absolute left-[33px] top-[38px] w-[25px] h-[25px] flex items-center justify-center hover:opacity-70 transition-opacity z-10"
+                onClick={() => {
+                  setCurrentQuestion(0);
+                  setAnswers({
+                    sleep: null,
+                    talk: null,
+                    anxiety: null,
+                    irritation: null,
+                    disgust: null,
+                    joy: null,
+                  });
+                  setScreen("diagnosis");
+                }}
+              >
+                <Calendar className="w-5 h-5 text-gray-700" />
+              </button>
+              <button className="absolute left-[100px] top-[38px] w-[25px] h-[25px] flex items-center justify-center hover:opacity-70 transition-opacity z-10">
+                <Settings className="w-5 h-5 text-gray-700" />
+              </button>
+              <button 
+                className="absolute left-[177px] top-[36px] w-[40px] h-[40px] flex items-center justify-center hover:opacity-70 transition-opacity z-10"
+                onClick={() => setScreen("home")}
+              >
+                <Home className="w-8 h-8 text-gray-700" />
+              </button>
+              <button className="absolute left-[269px] top-[38px] w-[25px] h-[25px] flex items-center justify-center hover:opacity-70 transition-opacity z-10">
+                <User className="w-5 h-5 text-gray-700" />
+              </button>
+              <button className="absolute left-[336px] top-[38px] w-[25px] h-[25px] flex items-center justify-center hover:opacity-70 transition-opacity z-10">
+                <User className="w-5 h-5 text-gray-700" />
+              </button>
+            </div>
+          </div>
+        )}
       </div>
   );
 }
