@@ -663,7 +663,10 @@ export default function App() {
         transform: window.innerWidth >= 768 ? 'scale(0.6)' : 'scale(1)', 
         transformOrigin: 'top center' 
       }}>
-          <div className="absolute bg-[#fafbfd] h-[863px] left-0 rounded-[16px] top-[25px] w-[393px] pointer-events-none" />
+          <div 
+            className="absolute bg-[#fafbfd] left-0 rounded-[16px] top-[25px] w-[393px] pointer-events-none" 
+            style={{ height: window.innerWidth >= 768 ? '863px' : '607px' }}
+          />
 
           <div className="absolute left-[40px] size-[85px] top-[150px]">
             <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -728,7 +731,10 @@ export default function App() {
           transform: window.innerWidth >= 768 ? 'scale(0.6)' : 'scale(1)', 
           transformOrigin: 'top center' 
         }}>
-          <div className="absolute bg-[#fafbfd] h-[863px] left-0 rounded-[16px] top-[25px] w-[393px] pointer-events-none" />
+          <div 
+            className="absolute bg-[#fafbfd] left-0 rounded-[16px] top-[25px] w-[393px] pointer-events-none" 
+            style={{ height: window.innerWidth >= 768 ? '863px' : '607px' }}
+          />
           <div className="absolute left-[40px] size-[85px] top-[80px]">
             <div className="absolute inset-0 overflow-hidden pointer-events-none">
               <img
