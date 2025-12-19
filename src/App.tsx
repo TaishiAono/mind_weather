@@ -917,7 +917,7 @@ export default function App() {
 
           <div 
             className="absolute left-0 top-[220px] w-[393px] rounded-[16px] bg-[#fafbfd]"
-            style={{ height: window.innerWidth >= 768 ? '673px' : 'calc(100vh - 220px)' }}
+            style={{ height: window.innerWidth >= 768 ? '673px' : '450px' }}
           >
             {/* Weather image */}
             <div className="absolute h-[180px] left-[17px] rounded-[16px] top-[17px] w-[360px]">
