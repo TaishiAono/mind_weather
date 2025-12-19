@@ -10,6 +10,12 @@ import imgWeatherRain from "figma:asset/4ca6f07505229ec033ed1edabb75c45d00bca6d0
 import imgWeatherStorm from "figma:asset/0a703dd84aa6efdb088003ef25ae2d0b3b1de2ab.png";
 import imgQuestExercise from "./assets/img_quest_exercise.png";
 import imgQuestMeditation from "./assets/img_quest_meditation.png";
+import imgWritting from "./assets/img_quest_write.png";
+import imgSleep from "./assets/img_quest_sleep.png";
+import imgMusic from "./assets/img_quest_music.png";
+import imgMessage from "./assets/img_quest_message.jpg";
+import imgCleen from "./assets/img_quest_cleen.png";
+import imgSky from "./assets/img_quest_sky.png";
 
 
 // Types
@@ -133,6 +139,7 @@ const initialQuests: Quest[] = [
     goal: "人とのつながりを感じる",
     reward: "安心感",
     completed: false,
+    image: imgMessage,
   },
   {
     id: 3,
@@ -142,6 +149,7 @@ const initialQuests: Quest[] = [
     goal: "自分の時間を楽しむ",
     reward: "充実感",
     completed: false,
+    image: imgMusic,
   },
   {
     id: 4,
@@ -151,42 +159,37 @@ const initialQuests: Quest[] = [
     goal: "心と体を休める",
     reward: "回復力",
     completed: false,
+    image: imgSleep,
   },
   {
     id: 5,
-    title: "【食事】",
-    description: "温かい飲み物を1杯ゆっくり飲む",
-    color: "#a17249",
-    goal: "自分を労わる時間を作る",
-    reward: "落ち着き",
-    completed: false,
-  },
-  {
-    id: 6,
     title: "【自然】",
     description: "外に出て、空を見上げて深呼吸3回",
     color: "#49a199",
     goal: "自然とつながる",
     reward: "心の安定",
     completed: false,
+    image: imgSky,
   },
   {
-    id: 7,
+    id: 6,
     title: "【整理】",
     description: "机の上のものを1つだけ片付ける",
-    color: "#a14960",
+    color: "#000000ff",
     goal: "環境を整える",
     reward: "達成感",
     completed: false,
+    image: imgCleen,
   },
   {
-    id: 8,
+    id: 7,
     title: "【創作】",
     description: "好きな言葉や絵を1つノートに書く",
     color: "#8ea149",
     goal: "自己表現を楽しむ",
     reward: "創造性",
     completed: false,
+    image: imgWritting,
   },
 ];
 
@@ -434,7 +437,13 @@ export default function App() {
 
   const handleEmergencyButton = () => {
     console.log("緊急ボタンがクリックされました");
-    setShowEmergencyConfirm(true);
+    if (showEmergencyConfirm) {
+      // ダイアログが開いている場合は閉じる
+      setShowEmergencyConfirm(false);
+    } else {
+      // ダイアログが閉じている場合は開く
+      setShowEmergencyConfirm(true);
+    }
   };
 
   const handleConfirmEmergency = () => {
@@ -620,23 +629,9 @@ export default function App() {
               viewBox="0 0 64 72"
             >
               <circle cx="31" cy="38" fill="#0CC3D5" r="28" />
-              <rect
+              <path
+                d="M39 38 L27 30 L27 34 L23 34 L23 42 L27 42 L27 46 Z"
                 fill="#F1FFFF"
-                height="15.05"
-                rx="0.5"
-                transform="rotate(-45 27.1723 28.5279)"
-                width="1"
-                x="27.1723"
-                y="28.5279"
-              />
-              <rect
-                fill="#F1FFFF"
-                height="15.05"
-                rx="0.5"
-                transform="rotate(45 35.5279 28.5279)"
-                width="1"
-                x="35.5279"
-                y="28.5279"
               />
             </svg>
           </button>
@@ -828,9 +823,15 @@ export default function App() {
                 >
                   <div className="[grid-area:1_/_1] bg-[#d9d9d9] h-[126px] ml-0 mt-0 rounded-[10px] w-[85px]" />
                   <div
-                    className="[grid-area:1_/_1] h-[63px] ml-0 mt-0 rounded-[10px] w-[85px]"
+                    className="[grid-area:1_/_1] h-[63px] ml-0 mt-0 rounded-[10px] w-[85px] overflow-hidden flex items-center justify-center"
                     style={{ backgroundColor: quest.color }}
-                  />
+                  >
+                    <img
+                      alt={quest.title}
+                      className="max-w-full max-h-full object-contain"
+                      src={quest.image}
+                    />
+                  </div>
                   <div className="[grid-area:1_/_1] absolute flex flex-col font-sans font-normal h-[63px] justify-center left-[42.5px] text-[12px] text-black text-center top-[94.5px] translate-x-[-50%] translate-y-[-50%] w-[85px]">
                     <p>{quest.title}</p>
                   </div>
@@ -864,7 +865,8 @@ export default function App() {
     
     return (
       <div className="bg-[#00d5e8] w-full h-screen flex items-start justify-center overflow-hidden">
-        <div className="relative w-[393px] h-[852px] overflow-hidden rounded-[16px]" style={{ 
+        <div className="relative w-[393px] overflow-hidden rounded-[16px]" style={{ 
+          height: window.innerWidth >= 768 ? '852px' : '852px',
           transform: window.innerWidth >= 768 ? 'scale(0.6)' : 'scale(1)', 
           transformOrigin: 'top center' 
         }}>
@@ -926,7 +928,7 @@ export default function App() {
 
             {/* Quest cards section */}
             <div
-              className="absolute left-[15px] top-[226px] w-[364px] overflow-hidden pointer-events-auto [&::-webkit-scrollbar]:hidden [scrollbar-width:none]"
+              className="absolute left-[15px] top-[226px] w-[364px] h-[200px] overflow-x-auto overflow-y-hidden pointer-events-auto [&::-webkit-scrollbar]:hidden [scrollbar-width:none]"
               onPointerDown={(e) => {
                 const target = e.currentTarget;
                 setIsDragging(false);
@@ -982,6 +984,7 @@ export default function App() {
                         goal: content.mission_tag,
                         reward: content.reward,
                         completed: mainMissionCompleted,
+                        image: imgQuestCamp,
                       });
                     }
                   }}
@@ -1021,9 +1024,15 @@ export default function App() {
                   >
                     <div className="[grid-area:1_/_1] bg-[#d9d9d9] h-[126px] ml-0 mt-0 rounded-[10px] w-[85px]" />
                     <div
-                      className="[grid-area:1_/_1] h-[63px] ml-0 mt-0 rounded-[10px] w-[85px]"
+                      className="[grid-area:1_/_1] h-[63px] ml-0 mt-0 rounded-[10px] w-[85px] overflow-hidden flex items-center justify-center"
                       style={{ backgroundColor: quest.color }}
-                    />
+                    >
+                      <img
+                        alt={quest.title}
+                        className="max-w-full max-h-full object-contain"
+                        src={quest.image}
+                      />
+                    </div>
                     <div className="[grid-area:1_/_1] absolute flex flex-col font-sans font-normal h-[63px] justify-center left-[42.5px] text-[12px] text-black text-center top-[94.5px] translate-x-[-50%] translate-y-[-50%] w-[85px]">
                       <p>{quest.title}</p>
                     </div>
@@ -1149,7 +1158,7 @@ export default function App() {
                   <img
                     alt="Quest"
                     className="absolute inset-0 max-w-none object-50%-50% object-cover pointer-events-none size-full"
-                    src={imgQuestCamp}
+                    src={selectedQuest.image}
                   />
                 </div>
                 <div className="absolute flex flex-col font-sans font-normal h-[51px] justify-center left-[155px] text-[24px] text-center text-black top-[255px] translate-x-[-50%] translate-y-[-50%] w-[310px]">
