@@ -1048,11 +1048,17 @@ export default function App() {
             {/* Navigation bar background */}
             <div 
               className="absolute bg-[#d9d9d9] h-[102px] left-0 w-[393px]" 
-              style={{ top: window.innerWidth >= 768 ? '530px' : 'calc(100vh - 102px)' }}
+              style={{ 
+                top: window.innerWidth >= 768 ? '530px' : 'auto',
+                bottom: window.innerWidth >= 768 ? 'auto' : '0'
+              }}
             />
             <div 
               className="absolute left-[23px] size-[45px]"
-              style={{ top: window.innerWidth >= 768 ? '530px' : 'calc(100vh - 102px)' }}
+              style={{ 
+                top: window.innerWidth >= 768 ? '530px' : 'auto',
+                bottom: window.innerWidth >= 768 ? 'auto' : '0'
+              }}
             >
               <svg
                 className="block size-full"
@@ -1064,7 +1070,10 @@ export default function App() {
             </div>
             <div 
               className="absolute left-[90px] size-[45px]"
-              style={{ top: window.innerWidth >= 768 ? '530px' : 'calc(100vh - 102px)' }}
+              style={{ 
+                top: window.innerWidth >= 768 ? '530px' : 'auto',
+                bottom: window.innerWidth >= 768 ? 'auto' : '0'
+              }}
             >
               <svg
                 className="block size-full"
@@ -1076,7 +1085,10 @@ export default function App() {
             </div>
             <div 
               className="absolute left-[157px] size-[80px]"
-              style={{ top: window.innerWidth >= 768 ? '518px' : 'calc(100vh - 114px)' }}
+              style={{ 
+                top: window.innerWidth >= 768 ? '518px' : 'auto',
+                bottom: window.innerWidth >= 768 ? 'auto' : '12px'
+              }}
             >
               <svg
                 className="block size-full"
@@ -1088,7 +1100,10 @@ export default function App() {
             </div>
             <div 
               className="absolute left-[259px] size-[45px]"
-              style={{ top: window.innerWidth >= 768 ? '530px' : 'calc(100vh - 102px)' }}
+              style={{ 
+                top: window.innerWidth >= 768 ? '530px' : 'auto',
+                bottom: window.innerWidth >= 768 ? 'auto' : '0'
+              }}
             >
               <svg
                 className="block size-full"
@@ -1100,7 +1115,10 @@ export default function App() {
             </div>
             <div 
               className="absolute left-[326px] size-[45px]"
-              style={{ top: window.innerWidth >= 768 ? '530px' : 'calc(100vh - 102px)' }}
+              style={{ 
+                top: window.innerWidth >= 768 ? '530px' : 'auto',
+                bottom: window.innerWidth >= 768 ? 'auto' : '0'
+              }}
             >
               <svg
                 className="block size-full"
@@ -1114,7 +1132,10 @@ export default function App() {
             {/* Menu icons */}
             <button 
               className="absolute left-[33px] w-[25px] h-[25px] flex items-center justify-center hover:opacity-70 transition-opacity z-10"
-              style={{ top: window.innerWidth >= 768 ? '540px' : 'calc(100vh - 92px)' }}
+              style={{ 
+                top: window.innerWidth >= 768 ? '540px' : 'auto',
+                bottom: window.innerWidth >= 768 ? 'auto' : '10px'
+              }}
               onClick={() => {
                 setCurrentQuestion(0);
                 setAnswers({
@@ -1132,26 +1153,38 @@ export default function App() {
             </button>
             <button 
               className="absolute left-[100px] w-[25px] h-[25px] flex items-center justify-center hover:opacity-70 transition-opacity z-10"
-              style={{ top: window.innerWidth >= 768 ? '540px' : 'calc(100vh - 92px)' }}
+              style={{ 
+                top: window.innerWidth >= 768 ? '540px' : 'auto',
+                bottom: window.innerWidth >= 768 ? 'auto' : '10px'
+              }}
             >
               <Settings className="w-5 h-5 text-gray-700" />
             </button>
             <button 
               className="absolute left-[177px] w-[40px] h-[40px] flex items-center justify-center hover:opacity-70 transition-opacity z-10"
-              style={{ top: window.innerWidth >= 768 ? '538px' : 'calc(100vh - 94px)' }}
+              style={{ 
+                top: window.innerWidth >= 768 ? '538px' : 'auto',
+                bottom: window.innerWidth >= 768 ? 'auto' : '8px'
+              }}
               onClick={() => setScreen("home")}
             >
               <Home className="w-8 h-8 text-gray-700" />
             </button>
             <button 
               className="absolute left-[269px] w-[25px] h-[25px] flex items-center justify-center hover:opacity-70 transition-opacity z-10"
-              style={{ top: window.innerWidth >= 768 ? '540px' : 'calc(100vh - 92px)' }}
+              style={{ 
+                top: window.innerWidth >= 768 ? '540px' : 'auto',
+                bottom: window.innerWidth >= 768 ? 'auto' : '10px'
+              }}
             >
               <User className="w-5 h-5 text-gray-700" />
             </button>
             <button 
               className="absolute left-[336px] w-[25px] h-[25px] flex items-center justify-center hover:opacity-70 transition-opacity z-10"
-              style={{ top: window.innerWidth >= 768 ? '540px' : 'calc(100vh - 92px)' }}
+              style={{ 
+                top: window.innerWidth >= 768 ? '540px' : 'auto',
+                bottom: window.innerWidth >= 768 ? 'auto' : '10px'
+              }}
             >
               <User className="w-5 h-5 text-gray-700" />
             </button>
