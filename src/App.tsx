@@ -859,7 +859,7 @@ export default function App() {
     return (
       <div className="bg-[#00d5e8] w-full h-screen flex items-start justify-center overflow-hidden">
         <div className="relative w-[393px] overflow-hidden rounded-[16px]" style={{ 
-          height: window.innerWidth >= 768 ? '852px' : '1100px',
+          height: window.innerWidth >= 768 ? '852px' : '700px',
           transform: window.innerWidth >= 768 ? 'scale(0.6)' : 'scale(1)', 
           transformOrigin: 'top center' 
         }}>
@@ -1046,20 +1046,8 @@ export default function App() {
             </button>
 
             {/* Navigation bar background */}
-            <div 
-              className="absolute bg-[#d9d9d9] h-[102px] left-0 w-[393px]" 
-              style={{ 
-                top: window.innerWidth >= 768 ? '530px' : 'auto',
-                bottom: window.innerWidth >= 768 ? 'auto' : '0'
-              }}
-            />
-            <div 
-              className="absolute left-[23px] size-[45px]"
-              style={{ 
-                top: window.innerWidth >= 768 ? '530px' : 'auto',
-                bottom: window.innerWidth >= 768 ? 'auto' : '0'
-              }}
-            >
+            <div className="absolute bg-[#d9d9d9] h-[102px] left-0 top-[530px] w-[393px]" />
+            <div className="absolute left-[23px] size-[45px] top-[530px]">
               <svg
                 className="block size-full"
                 fill="none"
@@ -1068,13 +1056,7 @@ export default function App() {
                 <circle cx="22.5" cy="22.5" fill="white" r="22.5" />
               </svg>
             </div>
-            <div 
-              className="absolute left-[90px] size-[45px]"
-              style={{ 
-                top: window.innerWidth >= 768 ? '530px' : 'auto',
-                bottom: window.innerWidth >= 768 ? 'auto' : '0'
-              }}
-            >
+            <div className="absolute left-[90px] size-[45px] top-[530px]">
               <svg
                 className="block size-full"
                 fill="none"
@@ -1083,13 +1065,7 @@ export default function App() {
                 <circle cx="22.5" cy="22.5" fill="white" r="22.5" />
               </svg>
             </div>
-            <div 
-              className="absolute left-[157px] size-[80px]"
-              style={{ 
-                top: window.innerWidth >= 768 ? '518px' : 'auto',
-                bottom: window.innerWidth >= 768 ? 'auto' : '12px'
-              }}
-            >
+            <div className="absolute left-[157px] size-[80px] top-[518px]">
               <svg
                 className="block size-full"
                 fill="none"
@@ -1098,13 +1074,7 @@ export default function App() {
                 <circle cx="40" cy="40" fill="white" r="40" />
               </svg>
             </div>
-            <div 
-              className="absolute left-[259px] size-[45px]"
-              style={{ 
-                top: window.innerWidth >= 768 ? '530px' : 'auto',
-                bottom: window.innerWidth >= 768 ? 'auto' : '0'
-              }}
-            >
+            <div className="absolute left-[259px] size-[45px] top-[530px]">
               <svg
                 className="block size-full"
                 fill="none"
@@ -1113,13 +1083,7 @@ export default function App() {
                 <circle cx="22.5" cy="22.5" fill="white" r="22.5" />
               </svg>
             </div>
-            <div 
-              className="absolute left-[326px] size-[45px]"
-              style={{ 
-                top: window.innerWidth >= 768 ? '530px' : 'auto',
-                bottom: window.innerWidth >= 768 ? 'auto' : '0'
-              }}
-            >
+            <div className="absolute left-[326px] size-[45px] top-[530px]">
               <svg
                 className="block size-full"
                 fill="none"
@@ -1131,11 +1095,7 @@ export default function App() {
 
             {/* Menu icons */}
             <button 
-              className="absolute left-[33px] w-[25px] h-[25px] flex items-center justify-center hover:opacity-70 transition-opacity z-10"
-              style={{ 
-                top: window.innerWidth >= 768 ? '540px' : 'auto',
-                bottom: window.innerWidth >= 768 ? 'auto' : '10px'
-              }}
+              className="absolute left-[33px] top-[540px] w-[25px] h-[25px] flex items-center justify-center hover:opacity-70 transition-opacity z-10"
               onClick={() => {
                 setCurrentQuestion(0);
                 setAnswers({
@@ -1151,41 +1111,19 @@ export default function App() {
             >
               <Calendar className="w-5 h-5 text-gray-700" />
             </button>
-            <button 
-              className="absolute left-[100px] w-[25px] h-[25px] flex items-center justify-center hover:opacity-70 transition-opacity z-10"
-              style={{ 
-                top: window.innerWidth >= 768 ? '540px' : 'auto',
-                bottom: window.innerWidth >= 768 ? 'auto' : '10px'
-              }}
-            >
+            <button className="absolute left-[100px] top-[540px] w-[25px] h-[25px] flex items-center justify-center hover:opacity-70 transition-opacity z-10">
               <Settings className="w-5 h-5 text-gray-700" />
             </button>
             <button 
-              className="absolute left-[177px] w-[40px] h-[40px] flex items-center justify-center hover:opacity-70 transition-opacity z-10"
-              style={{ 
-                top: window.innerWidth >= 768 ? '538px' : 'auto',
-                bottom: window.innerWidth >= 768 ? 'auto' : '8px'
-              }}
+              className="absolute left-[177px] top-[538px] w-[40px] h-[40px] flex items-center justify-center hover:opacity-70 transition-opacity z-10"
               onClick={() => setScreen("home")}
             >
               <Home className="w-8 h-8 text-gray-700" />
             </button>
-            <button 
-              className="absolute left-[269px] w-[25px] h-[25px] flex items-center justify-center hover:opacity-70 transition-opacity z-10"
-              style={{ 
-                top: window.innerWidth >= 768 ? '540px' : 'auto',
-                bottom: window.innerWidth >= 768 ? 'auto' : '10px'
-              }}
-            >
+            <button className="absolute left-[269px] top-[540px] w-[25px] h-[25px] flex items-center justify-center hover:opacity-70 transition-opacity z-10">
               <User className="w-5 h-5 text-gray-700" />
             </button>
-            <button 
-              className="absolute left-[336px] w-[25px] h-[25px] flex items-center justify-center hover:opacity-70 transition-opacity z-10"
-              style={{ 
-                top: window.innerWidth >= 768 ? '540px' : 'auto',
-                bottom: window.innerWidth >= 768 ? 'auto' : '10px'
-              }}
-            >
+            <button className="absolute left-[336px] top-[540px] w-[25px] h-[25px] flex items-center justify-center hover:opacity-70 transition-opacity z-10">
               <User className="w-5 h-5 text-gray-700" />
             </button>
           </div>
@@ -1357,74 +1295,6 @@ export default function App() {
             </div>
           )}
         </div>
-
-        {/* Mobile Menu Bar - Outside the container */}
-        {window.innerWidth < 768 && (
-          <div className="fixed bottom-0 left-0 right-0 bg-[#d9d9d9] h-[102px] flex items-center justify-center z-50">
-            <div className="relative w-[393px] h-full">
-              {/* Menu background circles */}
-              <div className="absolute left-[23px] size-[45px] top-[28px]">
-                <svg className="block size-full" fill="none" viewBox="0 0 45 45">
-                  <circle cx="22.5" cy="22.5" fill="white" r="22.5" />
-                </svg>
-              </div>
-              <div className="absolute left-[90px] size-[45px] top-[28px]">
-                <svg className="block size-full" fill="none" viewBox="0 0 45 45">
-                  <circle cx="22.5" cy="22.5" fill="white" r="22.5" />
-                </svg>
-              </div>
-              <div className="absolute left-[157px] size-[80px] top-[16px]">
-                <svg className="block size-full" fill="none" viewBox="0 0 80 80">
-                  <circle cx="40" cy="40" fill="white" r="40" />
-                </svg>
-              </div>
-              <div className="absolute left-[259px] size-[45px] top-[28px]">
-                <svg className="block size-full" fill="none" viewBox="0 0 45 45">
-                  <circle cx="22.5" cy="22.5" fill="white" r="22.5" />
-                </svg>
-              </div>
-              <div className="absolute left-[326px] size-[45px] top-[28px]">
-                <svg className="block size-full" fill="none" viewBox="0 0 45 45">
-                  <circle cx="22.5" cy="22.5" fill="white" r="22.5" />
-                </svg>
-              </div>
-
-              {/* Menu icons */}
-              <button 
-                className="absolute left-[33px] top-[38px] w-[25px] h-[25px] flex items-center justify-center hover:opacity-70 transition-opacity z-10"
-                onClick={() => {
-                  setCurrentQuestion(0);
-                  setAnswers({
-                    sleep: null,
-                    talk: null,
-                    anxiety: null,
-                    irritation: null,
-                    disgust: null,
-                    joy: null,
-                  });
-                  setScreen("diagnosis");
-                }}
-              >
-                <Calendar className="w-5 h-5 text-gray-700" />
-              </button>
-              <button className="absolute left-[100px] top-[38px] w-[25px] h-[25px] flex items-center justify-center hover:opacity-70 transition-opacity z-10">
-                <Settings className="w-5 h-5 text-gray-700" />
-              </button>
-              <button 
-                className="absolute left-[177px] top-[36px] w-[40px] h-[40px] flex items-center justify-center hover:opacity-70 transition-opacity z-10"
-                onClick={() => setScreen("home")}
-              >
-                <Home className="w-8 h-8 text-gray-700" />
-              </button>
-              <button className="absolute left-[269px] top-[38px] w-[25px] h-[25px] flex items-center justify-center hover:opacity-70 transition-opacity z-10">
-                <User className="w-5 h-5 text-gray-700" />
-              </button>
-              <button className="absolute left-[336px] top-[38px] w-[25px] h-[25px] flex items-center justify-center hover:opacity-70 transition-opacity z-10">
-                <User className="w-5 h-5 text-gray-700" />
-              </button>
-            </div>
-          </div>
-        )}
       </div>
   );
 }
