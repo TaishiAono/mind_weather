@@ -665,7 +665,7 @@ export default function App() {
       }}>
           <div 
             className="absolute bg-[#fafbfd] left-0 rounded-[16px] top-[25px] w-[393px] pointer-events-none" 
-            style={{ height: window.innerWidth >= 768 ? '863px' : '607px' }}
+            style={{ height: window.innerWidth >= 768 ? '863px' : '650px' }}
           />
 
           <div className="absolute left-[40px] size-[85px] top-[150px]">
@@ -733,7 +733,7 @@ export default function App() {
         }}>
           <div 
             className="absolute bg-[#fafbfd] left-0 rounded-[16px] top-[25px] w-[393px] pointer-events-none" 
-            style={{ height: window.innerWidth >= 768 ? '863px' : '607px' }}
+            style={{ height: window.innerWidth >= 768 ? '863px' : '650px' }}
           />
           <div className="absolute left-[40px] size-[85px] top-[80px]">
             <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -924,7 +924,10 @@ export default function App() {
             </div>
           </div>
 
-          <div className="absolute left-0 top-[220px] w-[393px] h-[673px] rounded-[16px] bg-[#fafbfd]">
+          <div 
+            className="absolute left-0 top-[220px] w-[393px] rounded-[16px] bg-[#fafbfd]"
+            style={{ height: window.innerWidth >= 768 ? '673px' : '412px' }}
+          >
             {/* Weather image */}
             <div className="absolute h-[180px] left-[17px] rounded-[16px] top-[17px] w-[360px]">
               <img
