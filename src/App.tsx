@@ -465,7 +465,10 @@ export default function App() {
 
     return (
     // 🔽 追加：PC用の中央寄せラッパー
-    <div className="diagnosis-screen w-full h-screen flex items-start justify-center overflow-hidden">
+    <div 
+      className="diagnosis-screen w-full flex items-start justify-center overflow-hidden"
+      style={{ height: window.innerWidth >= 768 ? '100vh' : '1100px' }}
+    >
       <div
         className="
           relative w-[393px]
@@ -651,7 +654,10 @@ export default function App() {
     const content = weatherContent[weatherState];
 
   return (
-    <div className="bg-[#00d5e8] w-full h-screen flex items-start justify-center overflow-hidden">
+    <div 
+      className="bg-[#00d5e8] w-full flex items-start justify-center overflow-hidden"
+      style={{ height: window.innerWidth >= 768 ? '100vh' : '1100px' }}
+    >
       <div className="relative w-[393px] overflow-hidden rounded-[16px]" style={{ 
         height: window.innerWidth >= 768 ? '852px' : '1100px',
         transform: window.innerWidth >= 768 ? 'scale(0.6)' : 'scale(1)', 
@@ -713,7 +719,10 @@ export default function App() {
     const content = weatherContent[weatherState];
 
     return (
-      <div className="bg-[#00d5e8] w-full h-screen flex items-start justify-center overflow-hidden">
+      <div 
+        className="bg-[#00d5e8] w-full flex items-start justify-center overflow-hidden"
+        style={{ height: window.innerWidth >= 768 ? '100vh' : '1100px' }}
+      >
         <div className="relative w-[393px] overflow-hidden rounded-[16px]" style={{ 
           height: window.innerWidth >= 768 ? '852px' : '1100px',
           transform: window.innerWidth >= 768 ? 'scale(0.6)' : 'scale(1)', 
@@ -854,7 +863,10 @@ export default function App() {
     const content = weatherContent[weatherState];
     
     return (
-      <div className="bg-[#00d5e8] w-full h-screen flex items-start justify-center overflow-hidden">
+      <div 
+        className="bg-[#00d5e8] w-full flex items-start justify-center overflow-hidden"
+        style={{ height: window.innerWidth >= 768 ? '100vh' : '1100px' }}
+      >
         <div className="relative w-[393px] overflow-hidden rounded-[16px]" style={{ 
           height: window.innerWidth >= 768 ? '852px' : '1100px',
           transform: window.innerWidth >= 768 ? 'scale(0.6)' : 'scale(1)', 
@@ -1043,8 +1055,14 @@ export default function App() {
             </button>
 
             {/* Navigation bar background */}
-            <div className="absolute bg-[#d9d9d9] h-[102px] left-0 top-[530px] w-[393px]" />
-            <div className="absolute left-[23px] size-[45px] top-[530px]">
+            <div 
+              className="absolute bg-[#d9d9d9] h-[102px] left-0 w-[393px]" 
+              style={{ top: window.innerWidth >= 768 ? '530px' : '998px' }}
+            />
+            <div 
+              className="absolute left-[23px] size-[45px]"
+              style={{ top: window.innerWidth >= 768 ? '530px' : '998px' }}
+            >
               <svg
                 className="block size-full"
                 fill="none"
@@ -1053,7 +1071,10 @@ export default function App() {
                 <circle cx="22.5" cy="22.5" fill="white" r="22.5" />
               </svg>
             </div>
-            <div className="absolute left-[90px] size-[45px] top-[530px]">
+            <div 
+              className="absolute left-[90px] size-[45px]"
+              style={{ top: window.innerWidth >= 768 ? '530px' : '998px' }}
+            >
               <svg
                 className="block size-full"
                 fill="none"
@@ -1062,7 +1083,10 @@ export default function App() {
                 <circle cx="22.5" cy="22.5" fill="white" r="22.5" />
               </svg>
             </div>
-            <div className="absolute left-[157px] size-[80px] top-[518px]">
+            <div 
+              className="absolute left-[157px] size-[80px]"
+              style={{ top: window.innerWidth >= 768 ? '518px' : '986px' }}
+            >
               <svg
                 className="block size-full"
                 fill="none"
@@ -1071,7 +1095,10 @@ export default function App() {
                 <circle cx="40" cy="40" fill="white" r="40" />
               </svg>
             </div>
-            <div className="absolute left-[259px] size-[45px] top-[530px]">
+            <div 
+              className="absolute left-[259px] size-[45px]"
+              style={{ top: window.innerWidth >= 768 ? '530px' : '998px' }}
+            >
               <svg
                 className="block size-full"
                 fill="none"
@@ -1080,7 +1107,10 @@ export default function App() {
                 <circle cx="22.5" cy="22.5" fill="white" r="22.5" />
               </svg>
             </div>
-            <div className="absolute left-[326px] size-[45px] top-[530px]">
+            <div 
+              className="absolute left-[326px] size-[45px]"
+              style={{ top: window.innerWidth >= 768 ? '530px' : '998px' }}
+            >
               <svg
                 className="block size-full"
                 fill="none"
@@ -1092,7 +1122,8 @@ export default function App() {
 
             {/* Menu icons */}
             <button 
-              className="absolute left-[33px] top-[540px] w-[25px] h-[25px] flex items-center justify-center hover:opacity-70 transition-opacity z-10"
+              className="absolute left-[33px] w-[25px] h-[25px] flex items-center justify-center hover:opacity-70 transition-opacity z-10"
+              style={{ top: window.innerWidth >= 768 ? '540px' : '1008px' }}
               onClick={() => {
                 setCurrentQuestion(0);
                 setAnswers({
@@ -1108,19 +1139,29 @@ export default function App() {
             >
               <Calendar className="w-5 h-5 text-gray-700" />
             </button>
-            <button className="absolute left-[100px] top-[540px] w-[25px] h-[25px] flex items-center justify-center hover:opacity-70 transition-opacity z-10">
+            <button 
+              className="absolute left-[100px] w-[25px] h-[25px] flex items-center justify-center hover:opacity-70 transition-opacity z-10"
+              style={{ top: window.innerWidth >= 768 ? '540px' : '1008px' }}
+            >
               <Settings className="w-5 h-5 text-gray-700" />
             </button>
             <button 
-              className="absolute left-[177px] top-[538px] w-[40px] h-[40px] flex items-center justify-center hover:opacity-70 transition-opacity z-10"
+              className="absolute left-[177px] w-[40px] h-[40px] flex items-center justify-center hover:opacity-70 transition-opacity z-10"
+              style={{ top: window.innerWidth >= 768 ? '538px' : '1006px' }}
               onClick={() => setScreen("home")}
             >
               <Home className="w-8 h-8 text-gray-700" />
             </button>
-            <button className="absolute left-[269px] top-[540px] w-[25px] h-[25px] flex items-center justify-center hover:opacity-70 transition-opacity z-10">
+            <button 
+              className="absolute left-[269px] w-[25px] h-[25px] flex items-center justify-center hover:opacity-70 transition-opacity z-10"
+              style={{ top: window.innerWidth >= 768 ? '540px' : '1008px' }}
+            >
               <User className="w-5 h-5 text-gray-700" />
             </button>
-            <button className="absolute left-[336px] top-[540px] w-[25px] h-[25px] flex items-center justify-center hover:opacity-70 transition-opacity z-10">
+            <button 
+              className="absolute left-[336px] w-[25px] h-[25px] flex items-center justify-center hover:opacity-70 transition-opacity z-10"
+              style={{ top: window.innerWidth >= 768 ? '540px' : '1008px' }}
+            >
               <User className="w-5 h-5 text-gray-700" />
             </button>
           </div>
