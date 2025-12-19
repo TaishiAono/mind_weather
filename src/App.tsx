@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect } from "react";
 import { Home, Calendar, Settings, User } from "lucide-react";
@@ -261,6 +261,22 @@ const shimaenagaMessages = [
   "今日も応援してるよ！",
 ];
 
+// Emergency contacts
+const emergencyContacts = [
+  {
+    name: "いのちの電話",
+    number: "×××-×××-×××",
+    description: "24時間対応の相談電話",
+    available: "24時間"
+  },
+  {
+    name: "よりそいホットライン",
+    number: "×××-×××-×××",
+    description: "どんな人のどんな悩みにも寄り添う電話",
+    available: "24時間"
+  }
+];
+
 // Calculate mental health score
 function calculateScore(answers: DiagnosisAnswers): {
   score: number;
@@ -326,6 +342,8 @@ export default function App() {
   const [scrollLeft, setScrollLeft] = useState(0);
   const [messageIndex, setMessageIndex] = useState(0);
   const [mainMissionCompleted, setMainMissionCompleted] = useState(false);
+  const [showEmergencyAlert, setShowEmergencyAlert] = useState(false);
+  const [showEmergencyConfirm, setShowEmergencyConfirm] = useState(false);
 
   // Rotate message every 60 seconds
   useEffect(() => {
@@ -414,6 +432,20 @@ export default function App() {
     }
   };
 
+  const handleEmergencyButton = () => {
+    console.log("緊急ボタンがクリックされました");
+    setShowEmergencyConfirm(true);
+  };
+
+  const handleConfirmEmergency = () => {
+    setShowEmergencyConfirm(false);
+    setShowEmergencyAlert(true);
+  };
+
+  const handleCancelEmergency = () => {
+    setShowEmergencyConfirm(false);
+  };
+
   const weatherImages = {
     sunny: imgWeatherSunny,
     cloudy: imgWeatherCloudy,
@@ -442,7 +474,7 @@ export default function App() {
           bg-[#0f2027]
         "
         style={{ 
-          height: window.innerWidth >= 768 ? '852px' : '844px',
+          height: window.innerWidth >= 768 ? '852px' : '932px',
           transform: window.innerWidth >= 768 ? 'scale(0.6)' : 'scale(1)', 
           transformOrigin: 'top center' 
         }}
@@ -621,7 +653,7 @@ export default function App() {
   return (
     <div className="bg-[#00d5e8] w-full h-screen flex items-start justify-center overflow-hidden">
       <div className="relative w-[393px] overflow-hidden rounded-[16px]" style={{ 
-        height: window.innerWidth >= 768 ? '852px' : '844px',
+        height: window.innerWidth >= 768 ? '852px' : '932px',
         transform: window.innerWidth >= 768 ? 'scale(0.6)' : 'scale(1)', 
         transformOrigin: 'top center' 
       }}>
@@ -683,7 +715,7 @@ export default function App() {
     return (
       <div className="bg-[#00d5e8] w-full h-screen flex items-start justify-center overflow-hidden">
         <div className="relative w-[393px] overflow-hidden rounded-[16px]" style={{ 
-          height: window.innerWidth >= 768 ? '852px' : '844px',
+          height: window.innerWidth >= 768 ? '852px' : '932px',
           transform: window.innerWidth >= 768 ? 'scale(0.6)' : 'scale(1)', 
           transformOrigin: 'top center' 
         }}>
@@ -747,8 +779,8 @@ export default function App() {
               setIsDragging(true);
               
               const x = e.clientX;
-              const walk = startX - x;
-              const newScrollLeft = scrollLeft + walk;
+              const walk = x - startX;
+              const newScrollLeft = scrollLeft - walk;
               const maxScroll = target.scrollWidth - target.clientWidth;
               
               if (maxScroll > 0) {
@@ -824,7 +856,7 @@ export default function App() {
     return (
       <div className="bg-[#00d5e8] w-full h-screen flex items-start justify-center overflow-hidden">
         <div className="relative w-[393px] overflow-hidden rounded-[16px]" style={{ 
-          height: window.innerWidth >= 768 ? '852px' : '844px',
+          height: window.innerWidth >= 768 ? '852px' : '932px',
           transform: window.innerWidth >= 768 ? 'scale(0.6)' : 'scale(1)', 
           transformOrigin: 'top center' 
         }}>
@@ -890,8 +922,10 @@ export default function App() {
               onPointerDown={(e) => {
                 const target = e.currentTarget;
                 setIsDragging(false);
-                setStartX(e.pageX - target.offsetLeft);
+                setStartX(e.clientX);
                 setScrollLeft(target.scrollLeft);
+                target.style.cursor = 'grabbing';
+                target.style.userSelect = 'none';
               }}
               onPointerMove={(e) => {
                 const target = e.currentTarget;
@@ -899,8 +933,8 @@ export default function App() {
                 e.preventDefault();
                 e.stopPropagation();
                 setIsDragging(true);
-                const x = e.pageX - target.offsetLeft;
-                const walk = (x - startX) * 1.5;
+                const x = e.clientX;
+                const walk = x - startX;
                 
                 const newScrollLeft = scrollLeft - walk;
                 const maxScroll = target.scrollWidth - target.clientWidth;
@@ -908,10 +942,23 @@ export default function App() {
                 // Smooth boundary handling
                 target.scrollLeft = Math.max(0, Math.min(newScrollLeft, maxScroll));
               }}
-              onPointerUp={() => {
+              onPointerUp={(e) => {
+                const target = e.currentTarget;
+                target.style.cursor = 'grab';
+                target.style.userSelect = '';
                 setTimeout(() => setIsDragging(false), 100);
               }}
-              style={{ touchAction: 'pan-x' }}
+              onPointerLeave={(e) => {
+                const target = e.currentTarget;
+                target.style.cursor = 'grab';
+                target.style.userSelect = '';
+                setTimeout(() => setIsDragging(false), 100);
+              }}
+              style={{ 
+                touchAction: 'none',
+                cursor: 'grab',
+                scrollBehavior: 'auto'
+              }}
             >
               <div className="flex w-max gap-2">
                 {/* Main mission card */}
@@ -986,7 +1033,10 @@ export default function App() {
             </div>
 
             {/* Emergency button */}
-            <button className="absolute bg-[#e74f4f] h-[41px] left-[80px] rounded-[16px] top-[458px] w-[234px]">
+            <button 
+              className="absolute bg-[#e74f4f] h-[41px] left-[80px] rounded-[16px] top-[458px] w-[234px] hover:bg-[#d63e3e] transition-colors"
+              onClick={handleEmergencyButton}
+            >
               <div className="absolute flex flex-col font-sans font-normal h-[23px] justify-center left-[117px] text-[20px] text-white text-center top-[20.5px] translate-x-[-50%] translate-y-[-50%] w-[216px]">
                 <p>✆ 緊急ボタン</p>
               </div>
@@ -1157,6 +1207,86 @@ export default function App() {
                   <p className="font-sans font-normal text-[32px] text-black text-center">
                     {selectedQuest.completed ? "取り消し" : "完了"}
                   </p>
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Emergency Confirm Dialog */}
+          {showEmergencyConfirm && (
+            <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black bg-opacity-50">
+              <div className="bg-white rounded-[16px] p-6 m-4 max-w-[350px] max-h-[80vh] overflow-y-auto relative z-[10000]">
+                <div className="flex justify-between items-center mb-4">
+                  <h2 className="text-[20px] font-bold text-red-600">🚨 緊急連絡先一覧</h2>
+                  <button
+                    onClick={handleCancelEmergency}
+                    className="text-gray-500 hover:text-gray-700 text-[24px] font-bold"
+                  >
+                    ×
+                  </button>
+                </div>
+                
+                <div className="space-y-4 mb-6">
+                  {emergencyContacts.map((contact, index) => (
+                    <div key={index} className="border-b border-gray-200 pb-4">
+                      <h3 className="font-bold text-[20px] text-black mb-2">{index + 1}. {contact.name}</h3>
+                      <p className="text-[18px] text-blue-600 font-mono font-bold mb-2">📞 {contact.number}</p>
+                      <p className="text-[13px] text-gray-700">📝 {contact.description}</p>
+                      <p className="text-[13px] text-gray-600">🕐 {contact.available}</p>
+                    </div>
+                  ))}
+                </div>
+                
+                <div className="mb-4 p-3 bg-yellow-50 rounded-[8px] border border-yellow-200">
+                  <p className="text-[13px] text-gray-800 mb-2">💡 一人で抱え込まず、専門家に相談することが大切です。</p>
+                  <p className="text-[13px] text-red-600 font-bold">💡 緊急時は迷わず110番（警察）や119番（救急）に連絡してください。</p>
+                </div>
+                
+                <button
+                  onClick={handleCancelEmergency}
+                  className="w-full bg-red-500 text-white py-2 rounded-[8px] hover:bg-red-600 transition-colors"
+                >
+                  閉じる
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Emergency Alert Bar */}
+          {showEmergencyAlert && (
+            <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black bg-opacity-50">
+              <div className="bg-white rounded-[16px] p-6 m-4 max-w-[350px] max-h-[80vh] overflow-y-auto relative z-[10000]">
+                <div className="flex justify-between items-center mb-4">
+                  <h2 className="text-[20px] font-bold text-red-600">🚨 緊急連絡先一覧</h2>
+                  <button
+                    onClick={() => setShowEmergencyAlert(false)}
+                    className="text-gray-500 hover:text-gray-700 text-[24px] font-bold"
+                  >
+                    ×
+                  </button>
+                </div>
+                
+                <div className="space-y-4">
+                  {emergencyContacts.map((contact, index) => (
+                    <div key={index} className="border-b border-gray-200 pb-3">
+                      <h3 className="font-bold text-[16px] text-black">{index + 1}. {contact.name}</h3>
+                      <p className="text-[14px] text-blue-600 font-mono">📞 {contact.number}</p>
+                      <p className="text-[13px] text-gray-700">📝 {contact.description}</p>
+                      <p className="text-[13px] text-gray-600">🕐 {contact.available}</p>
+                    </div>
+                  ))}
+                </div>
+                
+                <div className="mt-4 p-3 bg-yellow-50 rounded-[8px] border border-yellow-200">
+                  <p className="text-[13px] text-gray-800 mb-2">💡 一人で抱え込まず、専門家に相談することが大切です。</p>
+                  <p className="text-[13px] text-red-600 font-bold">💡 緊急時は迷わず110番（警察）や119番（救急）に連絡してください。</p>
+                </div>
+                
+                <button
+                  onClick={() => setShowEmergencyAlert(false)}
+                  className="w-full mt-4 bg-red-500 text-white py-2 rounded-[8px] hover:bg-red-600 transition-colors"
+                >
+                  閉じる
                 </button>
               </div>
             </div>
