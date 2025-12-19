@@ -474,7 +474,7 @@ export default function App() {
           bg-[#0f2027]
         "
         style={{ 
-          height: window.innerWidth >= 768 ? '852px' : '932px',
+          height: window.innerWidth >= 768 ? '852px' : '1100px',
           transform: window.innerWidth >= 768 ? 'scale(0.6)' : 'scale(1)', 
           transformOrigin: 'top center' 
         }}
@@ -653,7 +653,7 @@ export default function App() {
   return (
     <div className="bg-[#00d5e8] w-full h-screen flex items-start justify-center overflow-hidden">
       <div className="relative w-[393px] overflow-hidden rounded-[16px]" style={{ 
-        height: window.innerWidth >= 768 ? '852px' : '932px',
+        height: window.innerWidth >= 768 ? '852px' : '1100px',
         transform: window.innerWidth >= 768 ? 'scale(0.6)' : 'scale(1)', 
         transformOrigin: 'top center' 
       }}>
@@ -715,7 +715,7 @@ export default function App() {
     return (
       <div className="bg-[#00d5e8] w-full h-screen flex items-start justify-center overflow-hidden">
         <div className="relative w-[393px] overflow-hidden rounded-[16px]" style={{ 
-          height: window.innerWidth >= 768 ? '852px' : '932px',
+          height: window.innerWidth >= 768 ? '852px' : '1100px',
           transform: window.innerWidth >= 768 ? 'scale(0.6)' : 'scale(1)', 
           transformOrigin: 'top center' 
         }}>
@@ -856,7 +856,7 @@ export default function App() {
     return (
       <div className="bg-[#00d5e8] w-full h-screen flex items-start justify-center overflow-hidden">
         <div className="relative w-[393px] overflow-hidden rounded-[16px]" style={{ 
-          height: window.innerWidth >= 768 ? '852px' : '932px',
+          height: window.innerWidth >= 768 ? '852px' : '1100px',
           transform: window.innerWidth >= 768 ? 'scale(0.6)' : 'scale(1)', 
           transformOrigin: 'top center' 
         }}>
