@@ -863,9 +863,12 @@ export default function App() {
     const content = weatherContent[weatherState];
     
     return (
-      <div className="bg-[#00d5e8] w-full h-screen flex items-start justify-center overflow-hidden">
+      <div 
+        className="bg-[#00d5e8] w-full flex items-start justify-center overflow-hidden"
+        style={{ height: window.innerWidth >= 768 ? '100vh' : '640px' }}
+      >
         <div className="relative w-[393px] overflow-hidden rounded-[16px]" style={{ 
-          height: window.innerWidth >= 768 ? '852px' : '100vh',
+          height: window.innerWidth >= 768 ? '852px' : '640px',
           transform: window.innerWidth >= 768 ? 'scale(0.6)' : 'scale(1)', 
           transformOrigin: 'top center' 
         }}>
@@ -917,7 +920,7 @@ export default function App() {
 
           <div 
             className="absolute left-0 top-[220px] w-[393px] rounded-[16px] bg-[#fafbfd]"
-            style={{ height: window.innerWidth >= 768 ? '673px' : '450px' }}
+            style={{ height: window.innerWidth >= 768 ? '673px' : '412px' }}
           >
             {/* Weather image */}
             <div className="absolute h-[180px] left-[17px] rounded-[16px] top-[17px] w-[360px]">
