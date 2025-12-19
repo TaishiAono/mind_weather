@@ -1896,3 +1896,8 @@ html {
   inherits: false;
   initial-value: 0 0 #0000;
 }
+/* 診断画面用の背景色オーバーライド */
+.diagnosis-screen {
+  background-color: #0f2027 !important;
+  min-height: 100vh;
+}

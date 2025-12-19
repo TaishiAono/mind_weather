@@ -325,6 +325,7 @@ export default function App() {
   const [startX, setStartX] = useState(0);
   const [scrollLeft, setScrollLeft] = useState(0);
   const [messageIndex, setMessageIndex] = useState(0);
+  const [mainMissionCompleted, setMainMissionCompleted] = useState(false);
 
   // Rotate message every 60 seconds
   useEffect(() => {
@@ -377,26 +378,38 @@ export default function App() {
 
   const handleCompleteQuest = () => {
     if (selectedQuest) {
-      setQuests(
-        quests.map((q) =>
-          q.id === selectedQuest.id
-            ? { ...q, completed: true }
-            : q,
-        ),
-      );
+      if (selectedQuest.id === 0) {
+        // メインミッション
+        setMainMissionCompleted(true);
+      } else {
+        // サブクエスト
+        setQuests(
+          quests.map((q) =>
+            q.id === selectedQuest.id
+              ? { ...q, completed: true }
+              : q,
+          ),
+        );
+      }
       setSelectedQuest(null);
     }
   };
 
   const handleCancelQuest = () => {
     if (selectedQuest) {
-      setQuests(
-        quests.map((q) =>
-          q.id === selectedQuest.id
-            ? { ...q, completed: false }
-            : q,
-        ),
-      );
+      if (selectedQuest.id === 0) {
+        // メインミッション
+        setMainMissionCompleted(false);
+      } else {
+        // サブクエスト
+        setQuests(
+          quests.map((q) =>
+            q.id === selectedQuest.id
+              ? { ...q, completed: false }
+              : q,
+          ),
+        );
+      }
       setSelectedQuest(null);
     }
   };
@@ -420,17 +433,19 @@ export default function App() {
 
     return (
     // 🔽 追加：PC用の中央寄せラッパー
-    <div className="bg-[#00d5e8] w-full min-h-screen flex justify-center overflow-hidden">
+    <div className="diagnosis-screen w-full h-screen flex items-start justify-center overflow-hidden">
       <div
         className="
           relative w-[393px]
-          h-screen
-          md:h-[90vh]
           overflow-hidden
-          md:overflow-y-auto
-          md:overflow-x-hidden
           rounded-[16px]
+          bg-[#0f2027]
         "
+        style={{ 
+          height: window.innerWidth >= 768 ? '852px' : '100vh',
+          transform: window.innerWidth >= 768 ? 'scale(0.6)' : 'scale(1)', 
+          transformOrigin: 'top center' 
+        }}
       >
 
 
@@ -604,8 +619,12 @@ export default function App() {
     const content = weatherContent[weatherState];
 
   return (
-    <div className="bg-[#00d5e8] w-full h-screen flex justify-center overflow-hidden">
-      <div className="relative w-[393px] h-screen overflow-hidden">
+    <div className="bg-[#00d5e8] w-full h-screen flex items-start justify-center overflow-hidden">
+      <div className="relative w-[393px] overflow-hidden rounded-[16px]" style={{ 
+        height: window.innerWidth >= 768 ? '852px' : '100vh',
+        transform: window.innerWidth >= 768 ? 'scale(0.6)' : 'scale(1)', 
+        transformOrigin: 'top center' 
+      }}>
           <div className="absolute bg-[#fafbfd] h-[863px] left-0 rounded-[16px] top-[25px] w-[393px] pointer-events-none" />
 
           <div className="absolute left-[40px] size-[85px] top-[150px]">
@@ -662,8 +681,12 @@ export default function App() {
     const content = weatherContent[weatherState];
 
     return (
-      <div className="bg-[#00d5e8] w-full h-screen flex justify-center overflow-hidden">
-        <div className="relative w-[393px] h-screen overflow-hidden">
+      <div className="bg-[#00d5e8] w-full h-screen flex items-start justify-center overflow-hidden">
+        <div className="relative w-[393px] overflow-hidden rounded-[16px]" style={{ 
+          height: window.innerWidth >= 768 ? '852px' : '100vh',
+          transform: window.innerWidth >= 768 ? 'scale(0.6)' : 'scale(1)', 
+          transformOrigin: 'top center' 
+        }}>
           <div className="absolute bg-[#fafbfd] h-[863px] left-0 rounded-[16px] top-[25px] w-[393px] pointer-events-none" />
           <div className="absolute left-[40px] size-[85px] top-[80px]">
             <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -706,22 +729,81 @@ export default function App() {
             他にもこんなことができるよ
           </p>
 
-          <div className="absolute flex gap-[10px] items-start left-[22px] overflow-x-auto overflow-y-clip top-[460px] w-[calc(100%-44px)] pb-4 z-10 [&::-webkit-scrollbar]:hidden [scrollbar-width:none]">
-            {quests.map((quest) => (
-              <div
-                key={quest.id}
-                className="flex-none w-[110px] relative"
-              >
-                <div className="bg-[#d9d9d9] h-[126px] rounded-[10px] w-full" />
+          <div
+            className="absolute left-[15px] top-[460px] w-[364px] overflow-hidden pointer-events-auto [&::-webkit-scrollbar]:hidden [scrollbar-width:none]"
+            onPointerDown={(e) => {
+              const target = e.currentTarget;
+              setIsDragging(false);
+              setStartX(e.clientX);
+              setScrollLeft(target.scrollLeft);
+              target.style.cursor = 'grabbing';
+              target.style.userSelect = 'none';
+            }}
+            onPointerMove={(e) => {
+              const target = e.currentTarget;
+              if (e.buttons === 0) return;
+              e.preventDefault();
+              e.stopPropagation();
+              setIsDragging(true);
+              
+              const x = e.clientX;
+              const walk = startX - x;
+              const newScrollLeft = scrollLeft + walk;
+              const maxScroll = target.scrollWidth - target.clientWidth;
+              
+              if (maxScroll > 0) {
+                const clampedScroll = Math.max(0, Math.min(newScrollLeft, maxScroll));
+                target.scrollLeft = clampedScroll;
+              }
+            }}
+            onPointerUp={(e) => {
+              const target = e.currentTarget;
+              target.style.cursor = 'grab';
+              target.style.userSelect = '';
+              setTimeout(() => setIsDragging(false), 100);
+            }}
+            onPointerLeave={(e) => {
+              const target = e.currentTarget;
+              target.style.cursor = 'grab';
+              target.style.userSelect = '';
+              setTimeout(() => setIsDragging(false), 100);
+            }}
+            style={{ 
+              touchAction: 'none',
+              cursor: 'grab',
+              scrollBehavior: 'auto'
+            }}
+          >
+            <div className="flex w-max gap-2">
+              {quests.map((quest) => (
                 <div
-                  className="absolute top-0 left-0 h-[63px] rounded-t-[10px] w-full"
-                  style={{ backgroundColor: quest.color }}
-                />
-                <div className="absolute top-[63px] flex flex-col justify-center h-[63px] w-full px-1 text-[14px] text-black text-center font-sans">
-                  <p>{quest.title}</p>
+                  key={quest.id}
+                  className="shrink-0 w-[85px] grid-cols-[max-content] grid-rows-[max-content] inline-grid place-items-start relative cursor-pointer"
+                  onClick={(e) => {
+                    if (!isDragging) {
+                      setSelectedQuest(quest);
+                    }
+                  }}
+                >
+                  <div className="[grid-area:1_/_1] bg-[#d9d9d9] h-[126px] ml-0 mt-0 rounded-[10px] w-[85px]" />
+                  <div
+                    className="[grid-area:1_/_1] h-[63px] ml-0 mt-0 rounded-[10px] w-[85px]"
+                    style={{ backgroundColor: quest.color }}
+                  />
+                  <div className="[grid-area:1_/_1] absolute flex flex-col font-sans font-normal h-[63px] justify-center left-[42.5px] text-[12px] text-black text-center top-[94.5px] translate-x-[-50%] translate-y-[-50%] w-[85px]">
+                    <p>{quest.title}</p>
+                  </div>
+                  {quest.completed && (
+                    <>
+                      <div className="[grid-area:1_/_1] bg-[#d9d9d9] h-[126px] ml-0 mt-0 opacity-60 rounded-[10px] w-[85px]" />
+                      <div className="[grid-area:1_/_1] absolute flex flex-col font-sans font-medium h-[126px] justify-center left-[42.5px] text-[20px] text-black text-center top-[63px] translate-x-[-50%] translate-y-[-50%] w-[85px]">
+                        <p>完了</p>
+                      </div>
+                    </>
+                  )}
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
 
           <button
@@ -738,11 +820,14 @@ export default function App() {
   }
 
     const content = weatherContent[weatherState];
-    const [mainMissionCompleted, setMainMissionCompleted] = useState(false);
     
     return (
-      <div className="bg-[#00d5e8] w-full h-screen flex justify-center overflow-hidden">
-        <div className="relative w-[393px] h-screen overflow-hidden">
+      <div className="bg-[#00d5e8] w-full h-screen flex items-start justify-center overflow-hidden">
+        <div className="relative w-[393px] overflow-hidden rounded-[16px]" style={{ 
+          height: window.innerWidth >= 768 ? '852px' : '100vh',
+          transform: window.innerWidth >= 768 ? 'scale(0.6)' : 'scale(1)', 
+          transformOrigin: 'top center' 
+        }}>
           <div className="absolute left-[40px] size-[85px] top-[150px]">
             <div className="absolute inset-0 overflow-hidden pointer-events-none">
               <img
@@ -757,6 +842,7 @@ export default function App() {
           <button
             className="absolute bg-[#d9d9d9] h-[32px] left-[251px] rounded-[10px] top-[159px] w-[118px] flex items-center justify-center"
             onClick={() => {
+              console.log("診断画面ボタンがクリックされました");
               setCurrentQuestion(0);
               setAnswers({
                 sleep: null,
@@ -765,9 +851,10 @@ export default function App() {
                 irritation: null,
                 disgust: null,
                 joy: null,
-                console.log("screen状態:", screen);
               });
+              console.log("screen状態 (変更前):", screen);
               setScreen("diagnosis");
+              console.log("screen状態を'diagnosis'に変更しました");
             }}
           >
             <p className="font-sans font-normal text-[14px] text-black">
@@ -799,7 +886,7 @@ export default function App() {
 
             {/* Quest cards section */}
             <div
-              className="absolute left-[15px] top-[226px] w-[364px] overflow-x-auto overflow-y-hidden pointer-events-auto [&::-webkit-scrollbar]:hidden [scrollbar-width:none] overscroll-x-contain"
+              className="absolute left-[15px] top-[226px] w-[364px] overflow-hidden pointer-events-auto [&::-webkit-scrollbar]:hidden [scrollbar-width:none]"
               onPointerDown={(e) => {
                 const target = e.currentTarget;
                 setIsDragging(false);
@@ -815,18 +902,10 @@ export default function App() {
                 const x = e.pageX - target.offsetLeft;
                 const walk = (x - startX) * 1.5;
                 
-                // Prevent scroll beyond boundaries
+                const newScrollLeft = scrollLeft - walk;
                 const maxScroll = target.scrollWidth - target.clientWidth;
                 
-                // Stop scrolling if at the edge
-                if (
-                  (target.scrollLeft === 0 && walk > 0) ||
-                  (target.scrollLeft === maxScroll && walk < 0)
-                ) {
-                  return;
-                }
-                
-                const newScrollLeft = scrollLeft - walk;
+                // Smooth boundary handling
                 target.scrollLeft = Math.max(0, Math.min(newScrollLeft, maxScroll));
               }}
               onPointerUp={() => {
